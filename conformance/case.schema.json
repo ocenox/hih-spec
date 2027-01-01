@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hih.heptams.org/spec/0.7/conformance/case.schema.json",
+  "title": "Conformance case",
+  "description": "Format of a test case in `conformance/`. Kit and server read all cases and must produce the `expected` result. Description of the kinds: `conformance/README.md`.",
+  "type": "object",
+  "required": ["kind", "description", "expected"],
+  "properties": {
+    "kind": { "enum": ["schema", "transition", "message", "work_item", "annotation", "lint"] },
+    "description": { "type": "string", "minLength": 1 },
+    "expected": { "type": "object" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "schema" } } },
+      "then": {
+        "required": ["schema", "document"],
+        "properties": {
+          "schema": { "enum": ["hih", "adr", "lesson", "annotation", "annotation-export", "ticket-message", "knowledge-config", "lint-report", "project-config"] },
+          "document": true,
+          "expected": {
+            "required": ["valid"],
+            "properties": { "valid": { "type": "boolean" } },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "transition" } } },
+      "then": {
+        "required": ["hih", "transition", "actor"],
+        "properties": {
+          "hih": { "type": "object" },
+          "adl": { "type": "array" },
+          "transition": { "type": "string" },
+          "actor": { "type": "object" },
+          "message": { "type": "object" },
+          "expected": { "$ref": "#/$defs/transitionResult" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "message" } } },
+      "then": {
+        "required": ["hih", "message"],
+        "properties": {
+          "hih": { "type": "object" },
+          "thread": { "type": "array" },
+          "adl": { "type": "array" },
+          "message": { "type": "object" },
+          "expected": {
+            "oneOf": [
+              {
+                "required": ["accepted", "transition", "status_after", "blocked_after", "version_after"],
+                "properties": {
+                  "accepted": { "const": true },
+                  "transition": { "type": ["string", "null"] },
+                  "status_after": { "type": "string" },
+                  "blocked_after": { "type": "boolean" },
+                  "version_after": { "type": "integer" }
+                },
+                "additionalProperties": false
+              },
+              {
+                "required": ["accepted", "error"],
+                "properties": {
+                  "accepted": { "const": false },
+                  "error": { "type": "string" },
+                  "guard": { "type": "string" }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "work_item" } } },
+      "then": {
+        "required": ["tree", "action"],
+        "properties": {
+          "tree": {
+            "description": "Work items in tree order; `parent: null` for roots.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["key", "parent", "state"],
+              "properties": {
+                "key": { "type": "string" },
+                "parent": { "type": ["string", "null"] },
+                "level": { "type": "string" },
+                "state": { "enum": ["open", "closed"] }
+              },
+              "additionalProperties": false
+            }
+          },
+          "hihs": {
+            "description": "Existing HIHs, only the fields needed for the rule.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "status", "work_item", "covered_items"],
+              "properties": {
+                "id": { "type": "string" },
+                "status": { "type": "string" },
+                "work_item": { "type": "string" },
+                "covered_items": { "type": "array", "items": { "type": "string" } }
+              },
+              "additionalProperties": false
+            }
+          },
+          "action": {
+            "oneOf": [
+              { "properties": { "type": { "const": "create" }, "work_item": { "type": "string" } }, "required": ["type", "work_item"], "additionalProperties": false },
+              { "properties": { "type": { "const": "add_child" }, "hih": { "type": "string" }, "key": { "type": "string" }, "parent": { "type": "string" } }, "required": ["type", "hih", "key", "parent"], "additionalProperties": false },
+              { "properties": { "type": { "const": "close_item" }, "hih": { "type": "string" }, "key": { "type": "string" } }, "required": ["type", "hih", "key"], "additionalProperties": false },
+              { "properties": { "type": { "const": "complete" }, "hih": { "type": "string" }, "outcome": { "enum": ["confirmed", "falsified"] } }, "required": ["type", "hih", "outcome"], "additionalProperties": false }
+            ]
+          },
+          "expected": {
+            "description": "create: `allowed` + `covered_items` or `error` (+ `conflicting_hih`). add_child/close_item: `covered_items` afterwards. complete: `closed`.",
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "annotation" } } },
+      "then": {
+        "required": ["language", "file"],
+        "properties": {
+          "language": { "type": "string" },
+          "file": { "description": "Path of the source file relative to `files/` in the case directory; also `target.file` of the records.", "type": "string" },
+          "sidecar": { "description": "Since v0.5: path of the sidecar file relative to `files/` that belongs to `file`. The target file `file` must exist.", "type": "string" },
+          "config": { "description": "Since v0.5: knowledge configuration (`knowledge-config.schema.json`), for example with `sidecar.include`.", "type": "object" },
+          "expected": {
+            "required": ["records"],
+            "properties": { "records": { "type": "array" } },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "lint" } } },
+      "then": {
+        "required": ["config", "files"],
+        "properties": {
+          "config": { "type": "object" },
+          "adl": { "type": "array" },
+          "hihs": { "type": "array" },
+          "active_hih": { "type": "string" },
+          "diff_files": { "description": "Since v0.6: changed paths of the diff (`--diff`/`--base`), relative to the repo. If the list is missing, there is no diff and rules with `needs: [diff]` do not run.", "type": "array", "items": { "type": "string" } },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["path", "language"],
+              "properties": { "path": { "type": "string" }, "language": { "description": "Language of the file; `sidecar` for a sidecar file `<file>.hih.md` (since v0.5).", "type": "string" } },
+              "additionalProperties": false
+            }
+          },
+          "expected": {
+            "required": ["findings"],
+            "properties": {
+              "findings": {
+                "description": "Compared by code, severity, file, line; sorted by file, line, code, severity (error before warning). Message texts are not compared.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["code", "severity", "file", "line"],
+                  "properties": {
+                    "code": { "type": "string" },
+                    "severity": { "enum": ["error", "warning"] },
+                    "file": { "type": "string" },
+                    "line": { "type": "integer" }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "transitionResult": {
+      "oneOf": [
+        {
+          "required": ["allowed", "to"],
+          "properties": { "allowed": { "const": true }, "to": { "type": "string" } },
+          "additionalProperties": false
+        },
+        {
+          "required": ["allowed", "error"],
+          "properties": {
+            "allowed": { "const": false },
+            "error": { "enum": ["unknown_transition", "transition_not_allowed", "actor_not_allowed", "blocked", "guard_failed"] },
+            "guard": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

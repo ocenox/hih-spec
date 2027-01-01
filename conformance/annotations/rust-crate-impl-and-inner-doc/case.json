@@ -1,0 +1,82 @@
+{
+  "kind": "annotation",
+  "description": "Rust: crate = directory above `src/`, module from the file name; `//!` applies to the module, `///` to the following item; field, impl method, `pub(crate)` function.",
+  "language": "rust",
+  "file": "billing/src/discount.rs",
+  "expected": {
+    "records": [
+      {
+        "key": "intent",
+        "value": "Discounts according to the framework agreement.",
+        "target": {
+          "kind": "module",
+          "symbol": "billing::discount",
+          "file": "billing/src/discount.rs",
+          "line": 3
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "Upper limit in percent.",
+        "target": {
+          "kind": "constant",
+          "symbol": "billing::discount::MAX_PERCENT",
+          "file": "billing/src/discount.rs",
+          "line": 5
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "Calculates discounts.",
+        "target": {
+          "kind": "class",
+          "symbol": "billing::discount::DiscountService",
+          "file": "billing/src/discount.rs",
+          "line": 8
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "invariant",
+        "value": "0 ≤ rate ≤ 30",
+        "target": {
+          "kind": "property",
+          "symbol": "billing::discount::DiscountService::rate",
+          "file": "billing/src/discount.rs",
+          "line": 10
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "Discount in cents.",
+        "target": {
+          "kind": "method",
+          "symbol": "billing::discount::DiscountService::calculate",
+          "file": "billing/src/discount.rs",
+          "line": 15
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "Checks a rate.",
+        "target": {
+          "kind": "function",
+          "symbol": "billing::discount::valid_rate",
+          "file": "billing/src/discount.rs",
+          "line": 21
+        },
+        "source": "inline",
+        "form": "canonical"
+      }
+    ]
+  }
+}

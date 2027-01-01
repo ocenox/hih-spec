@@ -1,0 +1,14 @@
+{
+  "kind": "schema",
+  "description": "Since v0.6.1: accepting by agents cannot be enabled.",
+  "schema": "project-config",
+  "document": {
+    "spec": "0.6",
+    "project": "todo",
+    "store": "local",
+    "adl_protection": "accept"
+  },
+  "expected": {
+    "valid": false
+  }
+}

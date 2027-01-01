@@ -1,0 +1,66 @@
+{
+  "kind": "work_item",
+  "description": "An HIH on story 23 covers its open tasks, not the closed ones.",
+  "tree": [
+    {
+      "key": "10",
+      "parent": null,
+      "level": "epic",
+      "state": "open"
+    },
+    {
+      "key": "23",
+      "parent": "10",
+      "level": "story",
+      "state": "open"
+    },
+    {
+      "key": "24",
+      "parent": "23",
+      "level": "task",
+      "state": "open"
+    },
+    {
+      "key": "25",
+      "parent": "23",
+      "level": "task",
+      "state": "open"
+    },
+    {
+      "key": "26",
+      "parent": "23",
+      "level": "task",
+      "state": "closed"
+    },
+    {
+      "key": "30",
+      "parent": "10",
+      "level": "story",
+      "state": "open"
+    },
+    {
+      "key": "31",
+      "parent": "30",
+      "level": "task",
+      "state": "open"
+    },
+    {
+      "key": "40",
+      "parent": null,
+      "level": "epic",
+      "state": "open"
+    }
+  ],
+  "hihs": [],
+  "action": {
+    "type": "create",
+    "work_item": "23"
+  },
+  "expected": {
+    "allowed": true,
+    "covered_items": [
+      "24",
+      "25"
+    ]
+  }
+}

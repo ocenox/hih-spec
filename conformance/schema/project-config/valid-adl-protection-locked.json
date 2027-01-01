@@ -1,0 +1,14 @@
+{
+  "kind": "schema",
+  "description": "Since v0.6.1: hardened, existing ADRs are changed only by humans.",
+  "schema": "project-config",
+  "document": {
+    "spec": "0.6",
+    "project": "todo",
+    "store": "local",
+    "adl_protection": "locked"
+  },
+  "expected": {
+    "valid": true
+  }
+}

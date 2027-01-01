@@ -1,0 +1,71 @@
+{
+  "kind": "annotation",
+  "description": "C# XML doc `<hih key=…>` (also multi-line) and canonical line in the `///` comment, file-scoped namespace, property, attribute between doc comment and method. Comment syntax in a verbatim string is not a comment.",
+  "language": "csharp",
+  "file": "src/Billing/DiscountService.cs",
+  "expected": {
+    "records": [
+      {
+        "key": "intent",
+        "value": "Calculates an order’s price reductions.",
+        "target": {
+          "kind": "class",
+          "symbol": "Billing.DiscountService",
+          "file": "src/Billing/DiscountService.cs",
+          "line": 6
+        },
+        "source": "inline",
+        "form": "csharp_xml"
+      },
+      {
+        "key": "domain",
+        "value": "Sales/Discount",
+        "target": {
+          "kind": "class",
+          "symbol": "Billing.DiscountService",
+          "file": "src/Billing/DiscountService.cs",
+          "line": 7
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "Current tier rate.",
+        "target": {
+          "kind": "property",
+          "symbol": "Billing.DiscountService.Rate",
+          "file": "src/Billing/DiscountService.cs",
+          "line": 10
+        },
+        "source": "inline",
+        "form": "csharp_xml"
+      },
+      {
+        "key": "intent",
+        "value": "Framework agreement customers get tiered discounts according to the contract, not according to the catalog.",
+        "target": {
+          "kind": "method",
+          "symbol": "Billing.DiscountService.CalculateDiscount",
+          "file": "src/Billing/DiscountService.cs",
+          "line": 14
+        },
+        "source": "inline",
+        "form": "csharp_xml"
+      },
+      {
+        "key": "adr",
+        "value": "ADR-0007",
+        "note": "Persistence only through the repository layer",
+        "target": {
+          "kind": "method",
+          "symbol": "Billing.DiscountService.CalculateDiscount",
+          "file": "src/Billing/DiscountService.cs",
+          "line": 16
+        },
+        "source": "inline",
+        "form": "csharp_xml"
+      }
+    ]
+  }
+}

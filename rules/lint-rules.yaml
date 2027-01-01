@@ -1,0 +1,96 @@
+# Lint rules for @hih annotations (normative for `hih lint` in the kit and the check at server ingest)
+#
+# Source: docs/annotations.md, sections 6 and 7.
+# `severity` per level (level 0–3 from .hih/knowledge/config.yml). `disabled` = the rule does not run.
+# `needs`: which inputs the rule needs. If an input is missing (e.g. no ADL), the rule is skipped,
+# not reported as passed; the output names skipped rules.
+
+spec_version: 0.7.11
+
+rules:
+  HIH001:
+    title: Syntax error or unknown key
+    severity: { 0: error, 1: error, 2: error, 3: error }
+    needs: []
+    description: "`@hih` without `<key>: <value>`, empty value, uppercase (`@HIH`, `Intent:`) or a key other than intent|domain|adr|hih|invariant|boundary|x-<name>. Also: `adr`/`hih` value without a valid ID."
+
+  HIH002:
+    title: Reference to an ADR that does not exist
+    severity: { 0: warning, 1: error, 2: error, 3: error }
+    needs: [adl]
+
+  HIH003:
+    title: Reference to a superseded or deprecated ADR
+    severity: { 0: warning, 1: warning, 2: error, 3: error }
+    needs: [adl]
+    description: The target ADR has status `superseded` or `deprecated`. The message names `superseded_by`, if present.
+
+  HIH004:
+    title: Reference to an unknown HIH
+    severity: { 0: warning, 1: error, 2: error, 3: error }
+    needs: [hih_list]
+    description: The ID is not known as an HIH, neither on the server nor locally (`hih/<ID>/`).
+
+  HIH005:
+    title: Missing intent
+    severity: { 0: disabled, 1: disabled, 2: error, 3: error }
+    needs: [symbols]
+    description: "Missing `intent` on a public interface (`required.intent: public|all`) or on a module (`required.module_intent: true`). From level 2 on, `intent: public` and `module_intent: true` apply if `required` does not set anything else."
+
+  HIH006:
+    title: Expected annotation from the HIH is missing
+    severity: { 0: error, 1: error, 2: error, 3: error }
+    needs: [active_hih]
+    description: Comparison of the `expected_annotations` of the active HIH with the records. Below level 3, a missing `invariant`/`boundary` is only a warning (`severity_for_keys`).
+    severity_for_keys:
+      invariant: { 0: warning, 1: warning, 2: warning, 3: error }
+      boundary: { 0: warning, 1: warning, 2: warning, 3: error }
+
+  HIH007:
+    title: Business change without a changed intent
+    severity: { 0: disabled, 1: warning, 2: warning, 3: warning }
+    needs: [diff, active_hih]
+    description: "Heuristic. Symbol changed in the diff, `intent` unchanged around the hunk, although the active HIH expects `intent: changed` for this target."
+
+  HIH008:
+    title: Too many hih references on one symbol
+    severity: { 0: warning, 1: warning, 2: warning, 3: warning }
+    needs: []
+    threshold: 5
+    description: More than `threshold` `hih` records on the same target. History belongs in Git, not in the comment.
+
+  HIH009:
+    title: Doc tag and native annotation mixed
+    severity: { 0: error, 1: error, 2: error, 3: error }
+    needs: [symbols]
+
+  HIH010:
+    title: Annotation in the wrong place
+    severity: { 0: error, 1: error, 2: error, 3: error }
+    needs: []
+    description: "Since v0.5 (`docs/annotations.md` §4 group D). Sidecar file without a target file (except `overview.hih.md` in the project directory since v0.7.7, which must not contain `@hih` lines); sidecar file for a file in inline mode; inline `@hih` in a file in sidecar mode; symbol of the sidecar file is not a declaration of the target file (only for languages with symbol rules). Position: the sidecar file or the line of the inline annotation."
+
+  HIH011:
+    title: ADL change in the implementation diff
+    severity: { 0: error, 1: error, 2: error, 3: error }
+    needs: [diff]
+    description: "Since v0.6. The diff changes files under `.hih/adl/` and other files at the same time. ADRs are created in a separate process (separate merge request, approved by humans); a diff that changes only `.hih/adl/` is allowed. One finding per changed ADL file, line 1."
+
+defaults_by_level:
+  0: { required: { intent: none, module_intent: false } }
+  1: { required: { intent: none, module_intent: false } }
+  2: { required: { intent: public, module_intent: true } }
+  3: { required: { intent: public, module_intent: true } }
+
+output:
+  formats: [text, json, codeclimate]
+  planned_formats: [sarif]
+  exit_codes:
+    0: no errors (warnings allowed)
+    1: at least one error
+    2: hook mode (`--hook`) with at least one error; the finding goes back to the agent as feedback
+    3: usage or configuration error
+  codeclimate_severity:
+    error: major
+    warning: minor
+  report_schema: schema/lint-report.schema.json

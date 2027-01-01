@@ -1,0 +1,27 @@
+{
+  "kind": "schema",
+  "description": "implementation_report without commits.",
+  "schema": "ticket-message",
+  "document": {
+    "id": "M-8",
+    "hih": "HIH-7k3f2q",
+    "hih_version": 3,
+    "type": "implementation_report",
+    "author": {
+      "kind": "coding_agent",
+      "name": "hih-coding"
+    },
+    "created_at": "2026-10-20T10:00:00Z",
+    "report": {
+      "commits": [],
+      "lint": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "adl_digest": "sha256:5f610f7d30f8b5a2158058713d8857ea7c76df3fa0a9f0d76f6c58f419f07dd6"
+    }
+  },
+  "expected": {
+    "valid": false
+  }
+}

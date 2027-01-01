@@ -1,0 +1,7 @@
+# @hih intent: Production’s deploy pipeline.
+# @hih adr: ADR-0011
+deploy:
+  script:
+    - ./deploy.sh  # @hih boundary: Only through the runner deploy-host
+  variables:
+    NOTE: "# @hih intent: not a comment"

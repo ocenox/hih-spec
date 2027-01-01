@@ -1,0 +1,52 @@
+{
+  "kind": "lint",
+  "description": "Sidecar mode with symbol rules: `intent` from the sidecar file fulfills HIH005, the public method without an entry is missing it (position: declaration in the target file).",
+  "config": {
+    "spec": "0.5",
+    "languages": [
+      "java"
+    ],
+    "level": 2,
+    "sidecar": {
+      "include": [
+        "legacy/**"
+      ]
+    }
+  },
+  "adl": [
+    {
+      "id": "ADR-0007",
+      "title": "Persistence only through the repository layer",
+      "status": "accepted",
+      "date": "2026-09-01"
+    },
+    {
+      "id": "ADR-0003",
+      "title": "Active Record in Services",
+      "status": "superseded",
+      "date": "2025-02-10",
+      "superseded_by": "ADR-0007"
+    }
+  ],
+  "hihs": [],
+  "files": [
+    {
+      "path": "legacy/Shop.java",
+      "language": "java"
+    },
+    {
+      "path": "legacy/Shop.java.hih.md",
+      "language": "sidecar"
+    }
+  ],
+  "expected": {
+    "findings": [
+      {
+        "code": "HIH005",
+        "severity": "error",
+        "file": "legacy/Shop.java",
+        "line": 5
+      }
+    ]
+  }
+}

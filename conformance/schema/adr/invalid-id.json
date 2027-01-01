@@ -1,0 +1,14 @@
+{
+  "kind": "schema",
+  "description": "ADR ID with three digits.",
+  "schema": "adr",
+  "document": {
+    "id": "ADR-007",
+    "title": "X",
+    "status": "accepted",
+    "date": "2026-01-01"
+  },
+  "expected": {
+    "valid": false
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "kind": "lint",
+  "description": "Java and C#: HIH005 only on public methods of public types (not package-private, internal, private or in non-public types), HIH009 for a doc tag plus `@Hih` or `[Hih]` on the same symbol.",
+  "config": {
+    "spec": "0.4",
+    "languages": [
+      "java",
+      "csharp"
+    ],
+    "level": 2
+  },
+  "adl": [
+    {
+      "id": "ADR-0007",
+      "title": "Persistence only through the repository layer",
+      "status": "accepted",
+      "date": "2026-09-01"
+    },
+    {
+      "id": "ADR-0003",
+      "title": "Active Record in Services",
+      "status": "superseded",
+      "date": "2025-02-10",
+      "superseded_by": "ADR-0007"
+    }
+  ],
+  "hihs": [],
+  "files": [
+    {
+      "path": "src/main/java/com/acme/Shop.java",
+      "language": "java"
+    },
+    {
+      "path": "src/Shop/Cart.cs",
+      "language": "csharp"
+    }
+  ],
+  "expected": {
+    "findings": [
+      {
+        "code": "HIH009",
+        "severity": "error",
+        "file": "src/Shop/Cart.cs",
+        "line": 7
+      },
+      {
+        "code": "HIH005",
+        "severity": "error",
+        "file": "src/Shop/Cart.cs",
+        "line": 10
+      },
+      {
+        "code": "HIH009",
+        "severity": "error",
+        "file": "src/main/java/com/acme/Shop.java",
+        "line": 6
+      },
+      {
+        "code": "HIH005",
+        "severity": "error",
+        "file": "src/main/java/com/acme/Shop.java",
+        "line": 9
+      }
+    ]
+  }
+}

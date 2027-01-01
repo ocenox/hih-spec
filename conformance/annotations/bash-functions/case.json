@@ -1,0 +1,69 @@
+{
+  "kind": "annotation",
+  "description": "Bash: the header comment (after the shebang, with a blank line) applies to the file; functions in both notations; a comment in the function body belongs to the function; `#` in a string is not a comment.",
+  "language": "bash",
+  "file": "scripts/backup.sh",
+  "expected": {
+    "records": [
+      {
+        "key": "intent",
+        "value": "The database’s nightly backup.",
+        "target": {
+          "kind": "file",
+          "file": "scripts/backup.sh",
+          "line": 2
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "Creates a dump.",
+        "target": {
+          "kind": "function",
+          "symbol": "scripts/backup:dump_db",
+          "file": "scripts/backup.sh",
+          "line": 6
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "boundary",
+        "value": "Read-only database access",
+        "target": {
+          "kind": "function",
+          "symbol": "scripts/backup:dump_db",
+          "file": "scripts/backup.sh",
+          "line": 7
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "invariant",
+        "value": "Dump is consistent",
+        "target": {
+          "kind": "function",
+          "symbol": "scripts/backup:dump_db",
+          "file": "scripts/backup.sh",
+          "line": 9
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "Helper function.",
+        "target": {
+          "kind": "function",
+          "symbol": "scripts/backup:_rotate",
+          "file": "scripts/backup.sh",
+          "line": 12
+        },
+        "source": "inline",
+        "form": "canonical"
+      }
+    ]
+  }
+}

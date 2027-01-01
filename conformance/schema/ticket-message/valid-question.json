@@ -1,0 +1,23 @@
+{
+  "kind": "schema",
+  "description": "Question from the Coding Agent.",
+  "schema": "ticket-message",
+  "document": {
+    "id": "M-5",
+    "hih": "HIH-7k3f2q",
+    "hih_version": 3,
+    "type": "question",
+    "author": {
+      "kind": "coding_agent",
+      "name": "hih-coding"
+    },
+    "created_at": "2026-10-20T10:00:00Z",
+    "body": "Does AC-2 also apply to existing orders?",
+    "sections": [
+      "acceptance_criteria"
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

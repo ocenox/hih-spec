@@ -1,0 +1,87 @@
+{
+  "kind": "lint",
+  "description": "HIH010 in all four forms: sidecar file without a target file, unknown symbol in the sidecar file, inline `@hih` in a file in sidecar mode, sidecar file for a file in inline mode.",
+  "config": {
+    "spec": "0.5",
+    "languages": [
+      "java",
+      "python"
+    ],
+    "level": 1,
+    "sidecar": {
+      "include": [
+        "legacy/**"
+      ]
+    }
+  },
+  "adl": [
+    {
+      "id": "ADR-0007",
+      "title": "Persistence only through the repository layer",
+      "status": "accepted",
+      "date": "2026-09-01"
+    },
+    {
+      "id": "ADR-0003",
+      "title": "Active Record in Services",
+      "status": "superseded",
+      "date": "2025-02-10",
+      "superseded_by": "ADR-0007"
+    }
+  ],
+  "hihs": [],
+  "files": [
+    {
+      "path": "gone.prolog.hih.md",
+      "language": "sidecar"
+    },
+    {
+      "path": "legacy/Calc.java",
+      "language": "java"
+    },
+    {
+      "path": "legacy/Calc.java.hih.md",
+      "language": "sidecar"
+    },
+    {
+      "path": "legacy/Old.java",
+      "language": "java"
+    },
+    {
+      "path": "src/app.py",
+      "language": "python"
+    },
+    {
+      "path": "src/app.py.hih.md",
+      "language": "sidecar"
+    }
+  ],
+  "expected": {
+    "findings": [
+      {
+        "code": "HIH010",
+        "severity": "error",
+        "file": "gone.prolog.hih.md",
+        "line": 1
+      },
+      {
+        "code": "HIH010",
+        "severity": "error",
+        "file": "legacy/Calc.java.hih.md",
+        "line": 3
+      },
+      {
+        "code": "HIH010",
+        "severity": "error",
+        "file": "legacy/Old.java",
+        "line": 3
+      },
+      {
+        "code": "HIH010",
+        "severity": "error",
+        "file": "src/app.py.hih.md",
+        "line": 1
+      }
+    ]
+  }
+}

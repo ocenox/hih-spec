@@ -1,0 +1,74 @@
+{
+  "kind": "work_item",
+  "description": "Second HIH on the same work item.",
+  "tree": [
+    {
+      "key": "10",
+      "parent": null,
+      "level": "epic",
+      "state": "open"
+    },
+    {
+      "key": "23",
+      "parent": "10",
+      "level": "story",
+      "state": "open"
+    },
+    {
+      "key": "24",
+      "parent": "23",
+      "level": "task",
+      "state": "open"
+    },
+    {
+      "key": "25",
+      "parent": "23",
+      "level": "task",
+      "state": "open"
+    },
+    {
+      "key": "26",
+      "parent": "23",
+      "level": "task",
+      "state": "closed"
+    },
+    {
+      "key": "30",
+      "parent": "10",
+      "level": "story",
+      "state": "open"
+    },
+    {
+      "key": "31",
+      "parent": "30",
+      "level": "task",
+      "state": "open"
+    },
+    {
+      "key": "40",
+      "parent": null,
+      "level": "epic",
+      "state": "open"
+    }
+  ],
+  "hihs": [
+    {
+      "id": "HIH-7k3f2q",
+      "status": "draft",
+      "work_item": "23",
+      "covered_items": [
+        "24",
+        "25"
+      ]
+    }
+  ],
+  "action": {
+    "type": "create",
+    "work_item": "23"
+  },
+  "expected": {
+    "allowed": false,
+    "error": "overlap",
+    "conflicting_hih": "HIH-7k3f2q"
+  }
+}

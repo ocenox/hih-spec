@@ -1,0 +1,19 @@
+{
+  "kind": "schema",
+  "description": "Minimal HIH: only required fields. Completeness is checked only by the guards.",
+  "schema": "hih",
+  "document": {
+    "spec_version": "0.2.0",
+    "id": "HIH-m2x8qa",
+    "title": "New requirement",
+    "status": "draft",
+    "version": 1,
+    "requirement": {
+      "what": "Something new.",
+      "why": "Because it is needed."
+    }
+  },
+  "expected": {
+    "valid": true
+  }
+}

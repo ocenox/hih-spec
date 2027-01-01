@@ -1,0 +1,39 @@
+{
+  "kind": "lint",
+  "description": "Since v0.7.7: `overview.hih.md` in the project directory needs no target file, but must not contain `@hih` lines; the same name elsewhere is an ordinary sidecar file.",
+  "config": {
+    "spec": "0.7",
+    "languages": [
+      "python"
+    ],
+    "level": 1
+  },
+  "adl": [],
+  "hihs": [],
+  "files": [
+    {
+      "path": "overview.hih.md",
+      "language": "sidecar"
+    },
+    {
+      "path": "sub/overview.hih.md",
+      "language": "sidecar"
+    }
+  ],
+  "expected": {
+    "findings": [
+      {
+        "code": "HIH010",
+        "severity": "error",
+        "file": "overview.hih.md",
+        "line": 7
+      },
+      {
+        "code": "HIH010",
+        "severity": "error",
+        "file": "sub/overview.hih.md",
+        "line": 1
+      }
+    ]
+  }
+}

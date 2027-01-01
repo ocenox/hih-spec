@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hih.heptams.org/spec/0.7/schema/project-config.schema.json",
+  "title": "Projektkonfiguration",
+  "description": "Contents of `.hih/config.yml`. Defines whether the project works locally or with a server (one mode per project, not mixed; `docs/method.md`, \"One place per kind of data\"). Credentials are never in this file.",
+  "type": "object",
+  "required": [
+    "spec",
+    "project",
+    "store"
+  ],
+  "properties": {
+    "spec": {
+      "description": "Spec version as `Major.Minor`.",
+      "type": "string",
+      "pattern": "^0\\.[2-7]$"
+    },
+    "project": {
+      "description": "Project identifier (slug), in server mode the slug of the server project unless `server.project` is set.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "store": {
+      "description": "`local`: HIHs are under `hih/<ID>/`. `server`: HIHs are only on the server.",
+      "enum": [
+        "local",
+        "server"
+      ]
+    },
+    "server": {
+      "type": "object",
+      "required": [
+        "url"
+      ],
+      "properties": {
+        "url": {
+          "description": "Base URL of the server without `/api/v1`, e.g. `https://hih.example.com`.",
+          "type": "string",
+          "pattern": "^https?://[^\\s/]+(/[^\\s]*)?$"
+        },
+        "project": {
+          "description": "Slug of the project on the server, if different from `project`.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "adl_protection": {
+      "description": "Since v0.6.1: what agents may change in the ADL (`docs/method.md`, \"ADL as guardrail\"). `propose` (default if the field is missing): create ADRs, change proposed ones and propose revisions. `locked`: only through `hih adr new` and `hih adr revise`. In both cases an accepted ADR stays in force until a human accepts its revision.",
+      "enum": [
+        "propose",
+        "locked"
+      ],
+      "default": "propose"
+    },
+    "docs_folder": {
+      "description": "Since v0.7.3: folder of the readable specification that is generated from the code and kept in the repository, relative to the project. Default if the field is missing: `hihSpec`.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$",
+      "default": "hihSpec"
+    },
+    "openapi": {
+      "description": "Since v0.7.4: OpenAPI documents (3.0 or 3.1, JSON or YAML) that the project generates from its code, relative to the project. They are a section of the readable specification. Required for every project with an API (`docs/method.md`); an empty list states that there is no API (since v0.7.6).",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(/[A-Za-z0-9_][A-Za-z0-9_.-]*)*\\.(json|ya?ml)$"
+      },
+      "uniqueItems": true
+    },
+    "active_hih": {
+      "description": "HIH against which `hih lint` checks by default.",
+      "$ref": "common.schema.json#/$defs/hihId"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "store": {
+            "const": "server"
+          }
+        },
+        "required": [
+          "store"
+        ]
+      },
+      "then": {
+        "required": [
+          "server"
+        ]
+      }
+    }
+  ]
+}

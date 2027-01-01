@@ -1,0 +1,13 @@
+{
+  "kind": "schema",
+  "description": "Server mode without server details.",
+  "schema": "project-config",
+  "document": {
+    "spec": "0.3",
+    "project": "todo",
+    "store": "server"
+  },
+  "expected": {
+    "valid": false
+  }
+}

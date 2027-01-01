@@ -1,0 +1,32 @@
+{
+  "kind": "schema",
+  "description": "Revision with content for an unknown section.",
+  "schema": "ticket-message",
+  "document": {
+    "id": "M-6",
+    "hih": "HIH-7k3f2q",
+    "hih_version": 3,
+    "type": "hih_revision",
+    "author": {
+      "kind": "human",
+      "name": "petra.po",
+      "role": "stakeholder"
+    },
+    "created_at": "2026-10-20T10:00:00Z",
+    "revision": {
+      "from_version": 3,
+      "to_version": 4,
+      "changed_sections": [
+        "acceptance_criteria"
+      ],
+      "change_kind": "content",
+      "reason": "AC-3 added.",
+      "content": {
+        "priority": "high"
+      }
+    }
+  },
+  "expected": {
+    "valid": false
+  }
+}

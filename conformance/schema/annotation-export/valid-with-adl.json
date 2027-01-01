@@ -1,0 +1,27 @@
+{
+  "kind": "schema",
+  "description": "Export with a mirrored ADL.",
+  "schema": "annotation-export",
+  "document": {
+    "spec_version": "0.3.0",
+    "repository": "hih/greenfield-todo",
+    "commit": "3f2a9c1",
+    "generated_at": "2026-10-20T10:00:00Z",
+    "records": [],
+    "adl": [
+      {
+        "path": ".hih/adl/ADR-0002-utc.md",
+        "frontmatter": {
+          "id": "ADR-0002",
+          "title": "Internal times always in UTC",
+          "status": "accepted",
+          "date": "2026-09-01"
+        },
+        "body": "## Decision\nAll times are stored in UTC."
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

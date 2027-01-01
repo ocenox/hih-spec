@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hih.heptams.org/spec/0.7/schema/common.schema.json",
+  "title": "Common definitions",
+  "description": "Building blocks used by several schemas: ID patterns, actors, times.",
+  "$defs": {
+    "adlDigest": {
+      "description": "Digest over the ADL (since v0.6), computation rule in `docs/method.md`, section \"ADL as guardrail\".",
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "specVersion": {
+      "description": "Version of the hih-spec according to which a document is written (SemVer). 0.3, 0.4 and 0.5 are additive to 0.2 and are therefore all valid; 0.6 made `report.adl_digest` required (optional again since 0.7.11), 0.7 is additive to 0.6 for documents (see changelog).",
+      "type": "string",
+      "pattern": "^0\\.[2-7]\\.[0-9]+$"
+    },
+    "hihId": {
+      "description": "ID of an HIH: `HIH-` plus 6 random characters from digits and lowercase letters without the easily confused `i`, `l`, `o`, `u` (Crockford Base32, lowercase). Valid in both modes, assigned at creation and never rewritten. Generators check uniqueness within the project.",
+      "type": "string",
+      "pattern": "^HIH-[0-9a-hjkmnp-tv-z]{6}$"
+    },
+    "adrId": {
+      "description": "ID of an ADR, sequential: project ADR `ADR-0007` or organization ADR `ORG-ADR-0003`. ADRs are created through review in Git; the CI reports duplicate numbers from parallel merge requests, nothing is renamed.",
+      "type": "string",
+      "pattern": "^(ORG-)?ADR-[0-9]{4}$"
+    },
+    "lessonId": {
+      "description": "ID of a lesson or an AI error ticket (chapter 5.34), format as for `hihId`.",
+      "type": "string",
+      "pattern": "^LL-[0-9a-hjkmnp-tv-z]{6}$"
+    },
+    "hihStatus": {
+      "description": "Status of an HIH, see `rules/status-machine.yaml`.",
+      "enum": [
+        "draft",
+        "in_review",
+        "verified",
+        "implemented",
+        "confirmed",
+        "falsified"
+      ]
+    },
+    "actorKind": {
+      "description": "Kind of the actor. Approvals (verification in phases 2 and 4) are set only by humans.",
+      "enum": [
+        "human",
+        "requirements_agent",
+        "coding_agent"
+      ]
+    },
+    "actor": {
+      "description": "Who did something. `name` is a display name or a user/key identifier, an email address is not required.",
+      "type": "object",
+      "required": [
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/actorKind"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "description": "Business role of a human in this step.",
+          "enum": [
+            "stakeholder",
+            "developer",
+            "architect",
+            "qa",
+            "requirements_engineer"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "timestamp": {
+      "description": "Time in UTC according to RFC 3339, e.g. `2026-10-20T09:15:00Z`.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "date": {
+      "description": "Calendar date `YYYY-MM-DD`.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "nonEmptyText": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "commitHash": {
+      "description": "Git commit, short or full hash.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{7,40}$"
+    },
+    "workItemKey": {
+      "description": "Key of a work item in the respective system (`23`, `SHOP-1187`, `!42`).",
+      "type": "string",
+      "minLength": 1
+    },
+    "workItem": {
+      "description": "Work item (ticket) in a cascade such as epic → story → task. The project configures the levels and their names; the hierarchy itself belongs to the ticket system, not to the HIH.",
+      "type": "object",
+      "required": [
+        "system",
+        "key"
+      ],
+      "properties": {
+        "system": {
+          "enum": [
+            "hih-server",
+            "jira",
+            "azure-devops",
+            "gitlab",
+            "github",
+            "other"
+          ]
+        },
+        "key": {
+          "$ref": "#/$defs/workItemKey"
+        },
+        "level": {
+          "description": "Name of the level according to the project configuration (e.g. `story`, `chapter`).",
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

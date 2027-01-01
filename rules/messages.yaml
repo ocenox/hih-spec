@@ -1,0 +1,94 @@
+# Typed ticket messages: who may send what, in which status, with which effect
+#
+# Data format: schema/ticket-message.schema.json.
+# The server additionally checks the business roles of humans (stakeholder, architect, QA …) through its role matrix;
+# this file covers only the actor kind (human, requirements_agent, coding_agent).
+#
+# Check order, the first violation determines the error code:
+#   1. message is schema-valid                     -> invalid_message
+#   2. `hih_version` is the current version        -> stale_version
+#   3. author kind is in `authors`                 -> author_not_allowed
+#   4. HIH status is in `states`                   -> state_not_allowed
+#   5. type-specific checks (`checks`)             -> code of the check
+#   6. triggered transition is allowed             -> error code from rules/status-machine.yaml
+
+spec_version: 0.7.11
+
+types:
+  question:
+    authors: [coding_agent, human]
+    states: [verified]
+    effect: { set_blocked: true }
+    description: Question from the implementation. The HIH enters the side state "question", the implementation pauses.
+
+  deviation:
+    authors: [coding_agent, human]
+    states: [verified]
+    effect: { set_blocked: true }
+    description: Request for a deviation with a counterproposal. Resolved only by `answer` (rejected) or `hih_revision`.
+
+  answer:
+    authors: [requirements_agent, human]
+    states: [draft, in_review, verified, implemented]
+    checks: [reply_target_exists, reply_target_is_question_or_deviation]
+    effect: { resolve: in_reply_to }
+    description: Answers a question or rejects a deviation. If no `question`/`deviation` is open after that, `blocked` is reset.
+
+  hih_revision:
+    authors: [requirements_agent, human]
+    states: [in_review, verified, implemented]
+    checks: [revision_follows_current_version, change_kind_matches_sections, revision_content_matches_sections]
+    effect:
+      increment_version: true
+      resolve: open_deviations
+      transition_if: { change_kind: content, state: [verified, implemented], transition: revise_content }
+    description: New version of an HIH. Content → back to phase 2; editorial → without a new approval, logged.
+
+  implementation_report:
+    authors: [coding_agent, human]
+    states: [verified]
+    effect: { transition: implement }
+    description: Commits/MR, lint result, implemented expected annotations, open points. Handover to phase 4.
+
+  verification_result:
+    authors: [human]
+    states: [in_review, implemented]
+    checks: [phase_matches_state]
+    effect:
+      transition_by_outcome:
+        approved: verify
+        rejected: reject
+        confirmed: accept
+        falsified: falsify
+        rework: rework
+    description: Approval or rejection. The reason is optional for `approved` and `confirmed`, required for `rejected`, `falsified` and `rework`. Humans only.
+
+  comment:
+    authors: [human, requirements_agent, coding_agent]
+    states: [draft, in_review, verified, implemented, confirmed, falsified]
+    effect: {}
+    description: Free text without an effect on the status.
+
+# A `question` or `deviation` counts as open as long as no `answer` with `in_reply_to` points to it
+# and (for `deviation`) no later `hih_revision` exists.
+unblock_rule: blocked becomes false as soon as no question/deviation is open any more.
+
+checks:
+  reply_target_exists: "`in_reply_to` refers to an existing message of the same ticket."
+  reply_target_is_question_or_deviation: "The referenced message is of type `question` or `deviation`."
+  revision_follows_current_version: "`revision.from_version` = current version of the HIH and `revision.to_version` = from_version + 1."
+  change_kind_matches_sections: "`change_kind` is at least as strict as rules/revisions.yaml requires for the changed sections."
+  revision_content_matches_sections: "If `revision.content` is set, its keys are exactly the `changed_sections`."
+  phase_matches_state: "Phase 2 only in status `in_review`, phase 4 only in status `implemented`."
+
+error_codes:
+  invalid_message: Message violates schema/ticket-message.schema.json.
+  stale_version: Message does not refer to the current version of the HIH.
+  author_not_allowed: This actor kind may not send this message type.
+  state_not_allowed: Message type is not allowed in the current status.
+  reply_target_exists: The referenced message is missing.
+  reply_target_is_question_or_deviation: The referenced message is not a question or deviation.
+  revision_follows_current_version: The version numbers of the revision do not match.
+  change_kind_matches_sections: The change kind of the revision is too weak for the changed sections.
+  revision_content_matches_sections: The content of the revision does not match the given sections.
+  phase_matches_state: The phase of the verification does not match the status.

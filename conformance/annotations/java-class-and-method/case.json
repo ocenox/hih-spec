@@ -1,0 +1,95 @@
+{
+  "kind": "annotation",
+  "description": "Javadoc on class, constant, field, method and nested record. Package from `package`, members with `#`, nested types with `.`. Annotations between Javadoc and method do not break the assignment; comment syntax in a string is not a comment.",
+  "language": "java",
+  "file": "src/main/java/com/acme/billing/DiscountService.java",
+  "expected": {
+    "records": [
+      {
+        "key": "intent",
+        "value": "Calculates an order’s price reductions.",
+        "target": {
+          "kind": "class",
+          "symbol": "com.acme.billing.DiscountService",
+          "file": "src/main/java/com/acme/billing/DiscountService.java",
+          "line": 8
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "domain",
+        "value": "Sales/Discount",
+        "target": {
+          "kind": "class",
+          "symbol": "com.acme.billing.DiscountService",
+          "file": "src/main/java/com/acme/billing/DiscountService.java",
+          "line": 9
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "invariant",
+        "value": "Maximum discount in percent, always ≤ 30",
+        "target": {
+          "kind": "constant",
+          "symbol": "com.acme.billing.DiscountService#MAX_PERCENT",
+          "file": "src/main/java/com/acme/billing/DiscountService.java",
+          "line": 13
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "Current tier rate.",
+        "target": {
+          "kind": "property",
+          "symbol": "com.acme.billing.DiscountService#rate",
+          "file": "src/main/java/com/acme/billing/DiscountService.java",
+          "line": 16
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "Framework agreement customers get tiered discounts according to the contract, not according to the catalog.",
+        "target": {
+          "kind": "method",
+          "symbol": "com.acme.billing.DiscountService#calculateDiscount",
+          "file": "src/main/java/com/acme/billing/DiscountService.java",
+          "line": 20
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "adr",
+        "value": "ADR-0007",
+        "note": "Persistence only through the repository layer",
+        "target": {
+          "kind": "method",
+          "symbol": "com.acme.billing.DiscountService#calculateDiscount",
+          "file": "src/main/java/com/acme/billing/DiscountService.java",
+          "line": 22
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "Result of a discount calculation.",
+        "target": {
+          "kind": "class",
+          "symbol": "com.acme.billing.DiscountService.Result",
+          "file": "src/main/java/com/acme/billing/DiscountService.java",
+          "line": 33
+        },
+        "source": "inline",
+        "form": "canonical"
+      }
+    ]
+  }
+}

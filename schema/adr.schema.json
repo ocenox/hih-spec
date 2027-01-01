@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hih.heptams.org/spec/0.7/schema/adr.schema.json",
+  "title": "Architecture Decision Record (ADR)",
+  "description": "Machine-readable header of an ADR in the Architecture Decision Log. In the repo as YAML frontmatter of `.hih/adl/ADR-0007-<slug>.md`; the Markdown text below it (context, decision, consequences) is free. The ADL is input for the Requirements Agent (chapter 3.23).",
+  "type": "object",
+  "required": ["id", "title", "status", "date"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/adrId" },
+    "title": { "$ref": "common.schema.json#/$defs/nonEmptyText" },
+    "status": {
+      "description": "`proposed`: proposal, not binding yet. `accepted`: in force; set only by a human. `superseded`: replaced by `superseded_by`. `deprecated`: no longer in force, without a successor.",
+      "enum": ["proposed", "accepted", "superseded", "deprecated"]
+    },
+    "date": { "$ref": "common.schema.json#/$defs/date" },
+    "scope": {
+      "description": "Keywords for the areas the decision applies to (e.g. `backend`, `persistence`).",
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "supersedes": {
+      "description": "ADRs that this ADR replaces.",
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/adrId" }
+    },
+    "superseded_by": {
+      "description": "Successor. Required for status `superseded`.",
+      "$ref": "common.schema.json#/$defs/adrId"
+    },
+    "origin": {
+      "description": "Origin in the learning loop: lesson or HIH from which the ADR was created.",
+      "anyOf": [
+        { "$ref": "common.schema.json#/$defs/lessonId" },
+        { "$ref": "common.schema.json#/$defs/hihId" }
+      ]
+    },
+    "deciders": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "superseded" } }, "required": ["status"] },
+      "then": { "required": ["superseded_by"] }
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+# Status machine of the HIH (normative for hih-kit and hih-server)
+#
+# Source: chapter 3.23 (four phases, two verification steps), docs/method.md.
+# Keys and descriptions in English. Kit and server read this file
+# (or a constant generated from it) and check every transition against it.
+#
+# Check order of a transition, the first violated condition determines the error code:
+#   1. transition exists               -> unknown_transition
+#   2. current status is in `from`     -> transition_not_allowed
+#   3. actor kind is in `actors`       -> actor_not_allowed
+#   4. HIH is not blocked, if `requires_unblocked` -> blocked
+#   5. all guards in list order        -> guard_failed (+ name of the guard)
+#
+
+spec_version: 0.7.11
+
+states:
+  draft:
+    phase: 1
+    board_column: requirement
+    description: Draft of the requirements HIH by the Requirements Agent, with stakeholders and optionally developers.
+    editable_by: [human, requirements_agent]
+  in_review:
+    phase: 2
+    board_column: verification_hih
+    description: First verification step. Humans check the hypothesis and can adjust it before any code is written.
+    editable_by: [human, requirements_agent]
+  verified:
+    phase: 3
+    board_column: implementation
+    description: Verified HIH, approved for implementation by the Coding Agent. Frozen, changes only as a revision.
+    frozen: true
+  implemented:
+    phase: 4
+    board_column: verification_implementation
+    description: Second verification step. The result is checked against the hypothesis, the acceptance criteria and the falsification criteria.
+    frozen: true
+  confirmed:
+    phase: null
+    board_column: released
+    description: Hypothesis confirmed, implementation accepted. Final state.
+    frozen: true
+    terminal: true
+    work_items: close       # work item and covered child items are closed
+  falsified:
+    phase: null
+    board_column: released
+    description: Hypothesis falsified. Final state. The finding goes into the ADL as a lesson (and an ADR where applicable), not as a change to the HIH.
+    frozen: true
+    terminal: true
+    follow_up: lesson
+    work_items: keep_open   # covered work items stay open, see rules/work-items.yaml
+
+initial_state: draft
+
+# Side state "question" (board: blocked). Not a status of its own, but the field `blocked`
+# of the HIH. It is set and resolved through messages, see rules/messages.yaml.
+blocked_flag:
+  field: blocked
+  allowed_in: [verified]
+  board_column: question
+
+# Board columns in order (Kanban graphic in chapter 3.23). `backlog` contains tickets without an HIH.
+board_columns: [backlog, requirement, verification_hih, implementation, verification_implementation, released]
+
+transitions:
+  submit:
+    from: [draft]
+    to: in_review
+    actors: [human, requirements_agent]
+    guards: [acceptance_criteria_present, falsification_criteria_present]
+    description: Submit the draft for review (phase 2).
+
+  reject:
+    from: [in_review]
+    to: draft
+    actors: [human]
+    trigger: { message: verification_result, phase: 2, outcome: rejected }
+    description: Review in phase 2 not passed, back to the requirement.
+
+  verify:
+    from: [in_review]
+    to: verified
+    actors: [human]
+    trigger: { message: verification_result, phase: 2, outcome: approved }
+    guards: [acceptance_criteria_present, falsification_criteria_present, open_questions_resolved, base_commit_present]
+    description: First verification step passed. Humans only. From here on, the scope (`covered_items`) is frozen.
+
+  implement:
+    from: [verified]
+    to: implemented
+    actors: [coding_agent, human]
+    trigger: { message: implementation_report }
+    requires_unblocked: true
+    guards: [lint_clean]
+    description: Implementation completed and handed over to phase 4.
+
+  accept:
+    from: [implemented]
+    to: confirmed
+    actors: [human]
+    trigger: { message: verification_result, phase: 4, outcome: confirmed }
+    description: Second verification step passed, hypothesis confirmed. Humans only.
+
+  falsify:
+    from: [implemented]
+    to: falsified
+    actors: [human]
+    trigger: { message: verification_result, phase: 4, outcome: falsified }
+    description: Hypothesis falsified. Humans only. A lesson follows (learning loop).
+
+  rework:
+    from: [implemented]
+    to: verified
+    actors: [human]
+    trigger: { message: verification_result, phase: 4, outcome: rework }
+    description: The hypothesis still holds, but the implementation does not fulfill it yet. Back to the Coding Agent.
+
+  revise_content:
+    from: [verified, implemented]
+    to: in_review
+    actors: [human, requirements_agent]
+    trigger: { message: hih_revision, change_kind: content }
+    description: Content revision of a frozen HIH. Requires the first verification step again.
+
+guards:
+  acceptance_criteria_present:
+    description: "`acceptance_criteria` has at least one entry."
+  falsification_criteria_present:
+    description: "`falsification_criteria` has at least one entry."
+  open_questions_resolved:
+    description: "Every entry in `open_questions` has `resolved: true`."
+  lint_clean:
+    description: "The triggering `implementation_report` reports `lint.errors: 0`."
+    needs: message
+  base_commit_present:
+    description: "`base_commit` is set: the hypothesis names the code state against which it is written."
+
+# Editing outside of transitions
+editing:
+  coding_agent_may_edit: false   # The Coding Agent never changes the HIH (chapter 3.23), it asks questions or requests deviations.
+  frozen_states_change_via: hih_revision
+  terminal_states_change_via: "none   # confirmed/falsified: findings are passed on as a lesson."
+  version_increment: every_saved_change   # Transitions alone do not increase `version`.
+
+error_codes:
+  unknown_transition: Transition is not defined.
+  transition_not_allowed: Transition from the current status is not allowed.
+  actor_not_allowed: This actor kind may not trigger the transition.
+  blocked: HIH is blocked (open question or deviation).
+  guard_failed: A precondition is not met; the name of the guard is included.
+  state_not_editable: Direct editing is not allowed in this status or by this actor kind (`editable_by`, `editing`).
+  invalid_document: The document violates schema/hih.schema.json.

@@ -1,0 +1,12 @@
+{
+  "kind": "schema",
+  "description": "Level 4 does not exist.",
+  "schema": "knowledge-config",
+  "document": {
+    "spec": "0.2",
+    "level": 4
+  },
+  "expected": {
+    "valid": false
+  }
+}

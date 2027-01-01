@@ -1,0 +1,70 @@
+{
+  "kind": "annotation",
+  "description": "C: macro, function with external linkage (symbol = name), `static` function (`path:name`), struct. `/** */`, `///` and `//` as doc comments.",
+  "language": "c",
+  "file": "src/billing/discount.c",
+  "expected": {
+    "records": [
+      {
+        "key": "intent",
+        "value": "A discount’s upper limit in percent.",
+        "target": {
+          "kind": "constant",
+          "symbol": "MAX_PERCENT",
+          "file": "src/billing/discount.c",
+          "line": 3
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "Calculates the discount in cents.",
+        "target": {
+          "kind": "function",
+          "symbol": "calculate_discount",
+          "file": "src/billing/discount.c",
+          "line": 7
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "invariant",
+        "value": "Result never negative",
+        "target": {
+          "kind": "function",
+          "symbol": "calculate_discount",
+          "file": "src/billing/discount.c",
+          "line": 8
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "Rounds to whole cents.",
+        "target": {
+          "kind": "function",
+          "symbol": "src/billing/discount:round_cents",
+          "file": "src/billing/discount.c",
+          "line": 15
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "A customer’s data for billing.",
+        "target": {
+          "kind": "class",
+          "symbol": "customer",
+          "file": "src/billing/discount.c",
+          "line": 21
+        },
+        "source": "inline",
+        "form": "canonical"
+      }
+    ]
+  }
+}

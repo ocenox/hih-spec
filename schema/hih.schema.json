@@ -1,0 +1,401 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hih.heptams.org/spec/0.7/schema/hih.schema.json",
+  "title": "Hybrid Implementation Hypothesis (HIH)",
+  "description": "Canonical data model of an HIH (chapter 3.23, section \"Das Artefakt\"). Output of the Requirements Agent, input of the Coding Agent. An HIH is a change hypothesis against the code, one per work item (ticket, story, epic …), and immutable after completion; it is not a living specification document. The exchange format between kit and server is JSON according to this schema. Whether an HIH is complete enough for a status transition is defined by the guards in `rules/status-machine.yaml`, not by this schema.",
+  "type": "object",
+  "required": [
+    "spec_version",
+    "id",
+    "title",
+    "status",
+    "version",
+    "requirement"
+  ],
+  "properties": {
+    "spec_version": {
+      "$ref": "common.schema.json#/$defs/specVersion"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/hihId"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/nonEmptyText"
+    },
+    "status": {
+      "$ref": "common.schema.json#/$defs/hihStatus"
+    },
+    "version": {
+      "description": "Sequential version number, starts at 1. Every saved change increases it (optimistic locking).",
+      "type": "integer",
+      "minimum": 1
+    },
+    "blocked": {
+      "description": "Side state \"question\": a `question` or `deviation` is open, the implementation pauses. Not a status of its own, see `rules/status-machine.yaml`.",
+      "type": "boolean",
+      "default": false
+    },
+    "work_item": {
+      "description": "The work item to which the HIH is attached, at any level of the cascade. Missing in local mode without a ticket system.",
+      "$ref": "common.schema.json#/$defs/workItem"
+    },
+    "covered_items": {
+      "description": "Open child items of `work_item` that the HIH covers. Updated until the approval (phase 2), frozen after that; change only through a content revision. See `rules/work-items.yaml`.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key"
+        ],
+        "properties": {
+          "key": {
+            "$ref": "common.schema.json#/$defs/workItemKey"
+          },
+          "level": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "base_commit": {
+      "description": "Code state against which the hypothesis is written. The HIH describes a change to this state; the permanent specification is the code itself (annotations) and the ADL.",
+      "$ref": "common.schema.json#/$defs/commitHash"
+    },
+    "adl_digest": {
+      "description": "v0.6 to v0.7.10: digest of the ADL at the approval. No longer written or evaluated since v0.7.11; allowed so that existing documents stay valid.",
+      "$ref": "common.schema.json#/$defs/adlDigest"
+    },
+    "participants": {
+      "description": "People involved according to the Kanban graphic (chapter 3.23).",
+      "type": "object",
+      "properties": {
+        "stakeholders": {
+          "$ref": "#/$defs/nameList"
+        },
+        "developers": {
+          "$ref": "#/$defs/nameList"
+        },
+        "architects": {
+          "$ref": "#/$defs/nameList"
+        },
+        "qa": {
+          "$ref": "#/$defs/nameList"
+        }
+      },
+      "additionalProperties": false
+    },
+    "requirement": {
+      "description": "Clarified requirement: what and why, free of implementation details.",
+      "type": "object",
+      "required": [
+        "what",
+        "why"
+      ],
+      "properties": {
+        "what": {
+          "$ref": "common.schema.json#/$defs/nonEmptyText"
+        },
+        "why": {
+          "$ref": "common.schema.json#/$defs/nonEmptyText"
+        }
+      },
+      "additionalProperties": false
+    },
+    "acceptance_criteria": {
+      "description": "Acceptance criteria in EARS notation (chapter 5.34).",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/acceptanceCriterion"
+      }
+    },
+    "applied_decisions": {
+      "description": "The relevant decisions from the ADL, if the analysis before the HIH found any, each with the reason why it applies here; never the whole ADL. Information only: neither the entries nor their status are a condition for a transition.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "adr",
+          "reason"
+        ],
+        "properties": {
+          "adr": {
+            "$ref": "common.schema.json#/$defs/adrId"
+          },
+          "reason": {
+            "$ref": "common.schema.json#/$defs/nonEmptyText"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "knowledge_context": {
+      "description": "Context from the Project Knowledge Log: relevant modules, symbols or documents with their source. The approval of the HIH covers the documents named here.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ref"
+        ],
+        "properties": {
+          "ref": {
+            "description": "Symbol (`Billing\\DiscountService::calculateDiscount`), `module:<name>`, `file:<path>` or URL of an external document.",
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "enum": [
+              "annotation",
+              "index",
+              "external",
+              "manual"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "implementation": {
+      "description": "Implementation specification derived from the requirement and the ADRs.",
+      "type": "object",
+      "properties": {
+        "approach": {
+          "type": "string"
+        },
+        "interfaces": {
+          "description": "Affected or new interfaces.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "boundaries": {
+          "description": "What is explicitly not touched.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "assumptions": {
+      "description": "Assumptions that the agent would otherwise have made silently.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "open_questions": {
+      "description": "Questions that have to be answered before the approval. Never whether an ADR is accepted: that is decided at the ADR. A question about architecture is right only if a decision is missing (no ADR for it yet) or the requirement contradicts an ADR; it then asks about the substance. Also never whether a referenced document is approved: the approval of the HIH covers it.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "resolved"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^Q-[0-9]+$"
+          },
+          "text": {
+            "$ref": "common.schema.json#/$defs/nonEmptyText"
+          },
+          "resolved": {
+            "type": "boolean"
+          },
+          "answer": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "falsification_criteria": {
+      "description": "What makes the hypothesis count as falsified.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^F-[0-9]+$"
+          },
+          "text": {
+            "$ref": "common.schema.json#/$defs/nonEmptyText"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "expected_annotations": {
+      "description": "Annotations that must be in the code after the implementation (`docs/annotations.md`, section 8.1). Checked by lint rule HIH006.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/expectedAnnotation"
+      }
+    },
+    "status_log": {
+      "description": "Status history. Extended by kit or server at every transition, never edited by hand.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "at",
+          "transition",
+          "from",
+          "to",
+          "actor"
+        ],
+        "properties": {
+          "at": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          },
+          "transition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from": {
+            "$ref": "common.schema.json#/$defs/hihStatus"
+          },
+          "to": {
+            "$ref": "common.schema.json#/$defs/hihStatus"
+          },
+          "actor": {
+            "$ref": "common.schema.json#/$defs/actor"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "nameList": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "acceptanceCriterion": {
+      "type": "object",
+      "required": [
+        "id",
+        "pattern",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^AC-[0-9]+$"
+        },
+        "pattern": {
+          "description": "EARS patterns: `ubiquitous` (The system shall …), `event_driven` (When …, the system shall …), `state_driven` (While …, the system shall …), `unwanted_behaviour` (If …, then the system shall …), `optional_feature` (Where …, the system shall …), `complex` (combination).",
+          "enum": [
+            "ubiquitous",
+            "event_driven",
+            "state_driven",
+            "unwanted_behaviour",
+            "optional_feature",
+            "complex"
+          ]
+        },
+        "text": {
+          "$ref": "common.schema.json#/$defs/nonEmptyText"
+        }
+      },
+      "additionalProperties": false
+    },
+    "expectedAnnotation": {
+      "type": "object",
+      "required": [
+        "target",
+        "keys"
+      ],
+      "properties": {
+        "target": {
+          "description": "Symbol as in the annotation record (`target.symbol`), `module:<name>` or `file:<path>`.",
+          "type": "string",
+          "minLength": 1
+        },
+        "keys": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "intent": {
+              "description": "`required`: must be present. `changed`: must be present and must be changed in the diff of the implementation.",
+              "enum": [
+                "required",
+                "changed"
+              ]
+            },
+            "domain": {
+              "description": "Expected value `Context/Term`.",
+              "type": "string",
+              "minLength": 1
+            },
+            "adr": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "common.schema.json#/$defs/adrId"
+              }
+            },
+            "hih": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "common.schema.json#/$defs/hihId"
+              }
+            },
+            "invariant": {
+              "description": "Expected texts. Compared after normalization (whitespace collapsed, case ignored).",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "boundary": {
+              "description": "Like `invariant`.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

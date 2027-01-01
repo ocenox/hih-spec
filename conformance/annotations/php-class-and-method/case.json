@@ -1,0 +1,95 @@
+{
+  "kind": "annotation",
+  "description": "PHPDoc on class and method, continuation line, adr/hih with a short title. The `@param` after it does not belong to the value.",
+  "language": "php",
+  "file": "src/Billing/DiscountService.php",
+  "expected": {
+    "records": [
+      {
+        "key": "intent",
+        "value": "Calculates an order’s price reductions.",
+        "target": {
+          "kind": "class",
+          "symbol": "Billing\\DiscountService",
+          "file": "src/Billing/DiscountService.php",
+          "line": 6
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "domain",
+        "value": "Sales/Discount",
+        "target": {
+          "kind": "class",
+          "symbol": "Billing\\DiscountService",
+          "file": "src/Billing/DiscountService.php",
+          "line": 7
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "Framework agreement customers get tiered discounts according to the contract, not according to the catalog.",
+        "target": {
+          "kind": "method",
+          "symbol": "Billing\\DiscountService::calculateDiscount",
+          "file": "src/Billing/DiscountService.php",
+          "line": 14
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "domain",
+        "value": "Sales/FrameworkAgreement",
+        "target": {
+          "kind": "method",
+          "symbol": "Billing\\DiscountService::calculateDiscount",
+          "file": "src/Billing/DiscountService.php",
+          "line": 16
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "adr",
+        "value": "ADR-0007",
+        "note": "Persistence only through the repository layer",
+        "target": {
+          "kind": "method",
+          "symbol": "Billing\\DiscountService::calculateDiscount",
+          "file": "src/Billing/DiscountService.php",
+          "line": 17
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "invariant",
+        "value": "Discount never > 30 %, even with cumulative tiers",
+        "target": {
+          "kind": "method",
+          "symbol": "Billing\\DiscountService::calculateDiscount",
+          "file": "src/Billing/DiscountService.php",
+          "line": 18
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "hih",
+        "value": "HIH-7k3f2q",
+        "target": {
+          "kind": "method",
+          "symbol": "Billing\\DiscountService::calculateDiscount",
+          "file": "src/Billing/DiscountService.php",
+          "line": 19
+        },
+        "source": "inline",
+        "form": "canonical"
+      }
+    ]
+  }
+}

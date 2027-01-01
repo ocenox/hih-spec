@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 560" width="1240" height="560">
+<rect x="0.5" y="0.5" width="1239" height="559" fill="#FFFFFF" stroke="#D8D6CC" stroke-width="1" rx="4" ry="4"/>
+<text font-family="Montserrat, sans-serif" font-size="21" font-weight="700" fill="#295F7C" x="620" y="34" text-anchor="middle">Der HIH-Workflow als Kanban-Board: vier Phasen, zwei Verifikationsschritte</text>
+
+<!-- Rollen-Swimlane Hintergrund -->
+<rect x="14" y="332" width="1212" height="214" rx="6" ry="6" fill="#F7F7F4" stroke="#E8E8E4"/>
+<text font-family="Montserrat, sans-serif" font-size="13" font-weight="700" fill="#888885" x="24" y="352">BETEILIGTE ROLLEN</text>
+
+<!-- Spaltentrenner -->
+<line x1="313" y1="48" x2="313" y2="540" stroke="#E8E8E4" stroke-width="1"/>
+<line x1="611" y1="48" x2="611" y2="540" stroke="#E8E8E4" stroke-width="1"/>
+<line x1="909" y1="48" x2="909" y2="540" stroke="#E8E8E4" stroke-width="1"/>
+
+<!-- Phasen-Überschriften -->
+<rect x="20" y="50" width="288" height="40" rx="6" ry="6" fill="#EBF5FB" stroke="#3B8AB4"/>
+<text font-family="Montserrat, sans-serif" font-size="14" font-weight="700" fill="#295F7C" x="164" y="75" text-anchor="middle">PHASE 1 · Anforderung</text>
+<rect x="318" y="50" width="288" height="40" rx="6" ry="6" fill="#FEF9E7" stroke="#F39C12"/>
+<text font-family="Montserrat, sans-serif" font-size="14" font-weight="700" fill="#7A4A0A" x="462" y="75" text-anchor="middle">PHASE 2 · Verifikation</text>
+<rect x="616" y="50" width="288" height="40" rx="6" ry="6" fill="#EBF5FB" stroke="#3B8AB4"/>
+<text font-family="Montserrat, sans-serif" font-size="14" font-weight="700" fill="#295F7C" x="760" y="75" text-anchor="middle">PHASE 3 · Konzeption &amp; Coding</text>
+<rect x="914" y="50" width="306" height="40" rx="6" ry="6" fill="#FEF9E7" stroke="#F39C12"/>
+<text font-family="Montserrat, sans-serif" font-size="14" font-weight="700" fill="#7A4A0A" x="1067" y="75" text-anchor="middle">PHASE 4 · Verifikation</text>
+
+<!-- Phase 1: zwei DBs speisen den Requirements Agent -->
+<rect x="40" y="104" width="248" height="42" rx="6" ry="6" fill="#E3E0F5" stroke="#7D5BA6"/>
+<text font-family="Montserrat, sans-serif" font-size="13" font-weight="700" fill="#4A3B7A" x="164" y="121" text-anchor="middle">Project Knowledge Log</text>
+<text font-family="Montserrat, sans-serif" font-size="10" fill="#4A3B7A" x="164" y="137" text-anchor="middle">RAG · Projektwissen + Codeanalyse</text>
+<rect x="40" y="150" width="248" height="34" rx="6" ry="6" fill="#FEF9E7" stroke="#F39C12"/>
+<text font-family="Montserrat, sans-serif" font-size="12" font-weight="700" fill="#7A4A0A" x="164" y="171" text-anchor="middle">Architecture Decision Log (ADL)</text>
+<line x1="164" y1="184" x2="164" y2="210" stroke="#888885" stroke-width="2.5"/>
+<polygon points="164,210 157,197 171,197" fill="#888885"/>
+<text font-family="Montserrat, sans-serif" font-size="10" fill="#888885" x="178" y="200" text-anchor="start">speisen</text>
+
+<!-- Ablauf-Karten -->
+<rect x="40" y="212" width="248" height="60" rx="6" ry="6" fill="#D5F0E5" stroke="#27AE60"/>
+<text font-family="Montserrat, sans-serif" font-size="14" font-weight="700" fill="#0A5E45" x="164" y="240" text-anchor="middle">Requirements Agent</text>
+<text font-family="Montserrat, sans-serif" font-size="11" fill="#0A5E45" x="164" y="258" text-anchor="middle">erzeugt die HIH</text>
+
+<rect x="338" y="212" width="248" height="60" rx="6" ry="6" fill="#EBF5FB" stroke="#3B8AB4"/>
+<text font-family="Montserrat, sans-serif" font-size="14" font-weight="700" fill="#295F7C" x="462" y="240" text-anchor="middle">Verifikation der HIH</text>
+<text font-family="Montserrat, sans-serif" font-size="11" fill="#295F7C" x="462" y="258" text-anchor="middle">Mensch prüft &amp; passt an</text>
+
+<rect x="636" y="212" width="248" height="60" rx="6" ry="6" fill="#E3E0F5" stroke="#7D5BA6"/>
+<text font-family="Montserrat, sans-serif" font-size="14" font-weight="700" fill="#4A3B7A" x="760" y="240" text-anchor="middle">Coding Agent</text>
+<text font-family="Montserrat, sans-serif" font-size="11" fill="#4A3B7A" x="760" y="258" text-anchor="middle">setzt die HIH um</text>
+
+<rect x="934" y="212" width="266" height="60" rx="6" ry="6" fill="#EBF5FB" stroke="#3B8AB4"/>
+<text font-family="Montserrat, sans-serif" font-size="14" font-weight="700" fill="#295F7C" x="1067" y="240" text-anchor="middle">Verifikation der Umsetzung</text>
+<text font-family="Montserrat, sans-serif" font-size="11" fill="#295F7C" x="1067" y="258" text-anchor="middle">prüft Ergebnis vs. Hypothese</text>
+
+<!-- Ablauf-Pfeile -->
+<line x1="288" y1="242" x2="334" y2="242" stroke="#888885" stroke-width="3"/>
+<polygon points="334,242 323,236 323,248" fill="#888885"/>
+<line x1="586" y1="242" x2="632" y2="242" stroke="#888885" stroke-width="3"/>
+<polygon points="632,242 621,236 621,248" fill="#888885"/>
+<line x1="884" y1="242" x2="930" y2="242" stroke="#888885" stroke-width="3"/>
+<polygon points="930,242 919,236 919,248" fill="#888885"/>
+
+<!-- Output-Chips -->
+<rect x="40" y="286" width="248" height="28" rx="6" ry="6" fill="#404040"/>
+<text font-family="Montserrat, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" x="164" y="305" text-anchor="middle">→ Anforderungs-HIH</text>
+<rect x="338" y="286" width="248" height="28" rx="6" ry="6" fill="#404040"/>
+<text font-family="Montserrat, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" x="462" y="305" text-anchor="middle">→ geprüfte HIH (anpassbar)</text>
+<rect x="636" y="286" width="248" height="28" rx="6" ry="6" fill="#404040"/>
+<text font-family="Montserrat, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" x="760" y="305" text-anchor="middle">→ Lauffähige Umsetzung</text>
+<rect x="934" y="286" width="266" height="28" rx="6" ry="6" fill="#404040"/>
+<text font-family="Montserrat, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF" x="1067" y="305" text-anchor="middle">→ Freigabe</text>
+
+<!-- Rollen-Chips Phase 1 -->
+<rect x="36" y="372" width="256" height="30" rx="6" ry="6" fill="#FFFFFF" stroke="#D8D6CC"/><circle cx="52" cy="387" r="5" fill="#27AE60"/><text font-family="Montserrat, sans-serif" font-size="13" fill="#404040" x="66" y="391">Requirements-Bot</text>
+<rect x="36" y="408" width="256" height="30" rx="6" ry="6" fill="#FFFFFF" stroke="#D8D6CC"/><circle cx="52" cy="423" r="5" fill="#F39C12"/><text font-family="Montserrat, sans-serif" font-size="13" fill="#404040" x="66" y="427">Stakeholder</text>
+<rect x="36" y="444" width="256" height="30" rx="6" ry="6" fill="#FFFFFF" stroke="#D8D6CC"/><circle cx="52" cy="459" r="5" fill="#3B8AB4"/><text font-family="Montserrat, sans-serif" font-size="13" fill="#404040" x="66" y="463">Entwickler (optional)</text>
+
+<!-- Rollen-Chips Phase 2 -->
+<rect x="334" y="372" width="256" height="30" rx="6" ry="6" fill="#FFFFFF" stroke="#D8D6CC"/><circle cx="350" cy="387" r="5" fill="#F39C12"/><text font-family="Montserrat, sans-serif" font-size="13" fill="#404040" x="364" y="391">Stakeholder</text>
+<rect x="334" y="408" width="256" height="30" rx="6" ry="6" fill="#FFFFFF" stroke="#D8D6CC"/><circle cx="350" cy="423" r="5" fill="#3B8AB4"/><text font-family="Montserrat, sans-serif" font-size="13" fill="#404040" x="364" y="427">Entwickler</text>
+
+<!-- Rollen-Chips Phase 3 -->
+<rect x="632" y="372" width="256" height="30" rx="6" ry="6" fill="#FFFFFF" stroke="#D8D6CC"/><circle cx="648" cy="387" r="5" fill="#7D5BA6"/><text font-family="Montserrat, sans-serif" font-size="13" fill="#404040" x="662" y="391">Coding-Bot</text>
+<rect x="632" y="408" width="256" height="30" rx="6" ry="6" fill="#FFFFFF" stroke="#D8D6CC"/><circle cx="648" cy="423" r="5" fill="#3B8AB4"/><text font-family="Montserrat, sans-serif" font-size="13" fill="#404040" x="662" y="427">Entwickler</text>
+<rect x="632" y="444" width="256" height="30" rx="6" ry="6" fill="#FFFFFF" stroke="#D8D6CC"/><circle cx="648" cy="459" r="5" fill="#295F7C"/><text font-family="Montserrat, sans-serif" font-size="13" fill="#404040" x="662" y="463">Architekt</text>
+
+<!-- Rollen-Chips Phase 4 -->
+<rect x="930" y="372" width="274" height="30" rx="6" ry="6" fill="#FFFFFF" stroke="#D8D6CC"/><circle cx="946" cy="387" r="5" fill="#F39C12"/><text font-family="Montserrat, sans-serif" font-size="13" fill="#404040" x="960" y="391">Stakeholder</text>
+<rect x="930" y="408" width="274" height="30" rx="6" ry="6" fill="#FFFFFF" stroke="#D8D6CC"/><circle cx="946" cy="423" r="5" fill="#295F7C"/><text font-family="Montserrat, sans-serif" font-size="13" fill="#404040" x="960" y="427">Architekt</text>
+<rect x="930" y="444" width="274" height="30" rx="6" ry="6" fill="#FFFFFF" stroke="#D8D6CC"/><circle cx="946" cy="459" r="5" fill="#3B8AB4"/><text font-family="Montserrat, sans-serif" font-size="13" fill="#404040" x="960" y="463">Entwickler</text>
+<rect x="930" y="480" width="274" height="30" rx="6" ry="6" fill="#FFFFFF" stroke="#D8D6CC"/><circle cx="946" cy="495" r="5" fill="#27AE60"/><text font-family="Montserrat, sans-serif" font-size="13" fill="#404040" x="960" y="499">QA</text>
+
+<!-- Lessons-Learned-Rücklauf: aus Verifikation der Umsetzung hoch in den Weißraum, nach links, auf das ADL -->
+<line x1="1067" y1="212" x2="1067" y2="167" stroke="#27AE60" stroke-width="2" stroke-dasharray="7 5"/>
+<line x1="1067" y1="167" x2="288" y2="167" stroke="#27AE60" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="288,167 302,161 302,173" fill="#27AE60"/>
+<text font-family="Montserrat, sans-serif" font-size="12" font-weight="600" fill="#27AE60" x="678" y="160" text-anchor="middle">Lessons-Learned-Retro</text>
+
+<!-- Projektwissen-Rücklauf: aus Verifikation der Umsetzung hoch (oberhalb der grünen Linie), nach links, auf das Project Knowledge Log -->
+<line x1="1085" y1="212" x2="1085" y2="125" stroke="#3B8AB4" stroke-width="2" stroke-dasharray="7 5"/>
+<line x1="1085" y1="125" x2="288" y2="125" stroke="#3B8AB4" stroke-width="2" stroke-dasharray="7 5"/>
+<polygon points="288,125 302,119 302,131" fill="#3B8AB4"/>
+<text font-family="Montserrat, sans-serif" font-size="12" font-weight="600" fill="#3B8AB4" x="686" y="118" text-anchor="middle">Projektwissen-Update</text>
+</svg>

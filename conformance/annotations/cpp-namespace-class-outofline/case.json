@@ -1,0 +1,58 @@
+{
+  "kind": "annotation",
+  "description": "C++: namespace and class with `::`, members in the public and private sections, a definition outside the class is the same symbol as the declaration.",
+  "language": "cpp",
+  "file": "src/billing/service.cpp",
+  "expected": {
+    "records": [
+      {
+        "key": "intent",
+        "value": "Calculates discounts.",
+        "target": {
+          "kind": "class",
+          "symbol": "billing::DiscountService",
+          "file": "src/billing/service.cpp",
+          "line": 5
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "An order’s discount.",
+        "target": {
+          "kind": "method",
+          "symbol": "billing::DiscountService::calculate",
+          "file": "src/billing/service.cpp",
+          "line": 8
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "invariant",
+        "value": "0 ≤ rate ≤ 30",
+        "target": {
+          "kind": "property",
+          "symbol": "billing::DiscountService::rate_",
+          "file": "src/billing/service.cpp",
+          "line": 12
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "invariant",
+        "value": "Result never negative",
+        "target": {
+          "kind": "method",
+          "symbol": "billing::DiscountService::calculate",
+          "file": "src/billing/service.cpp",
+          "line": 17
+        },
+        "source": "inline",
+        "form": "canonical"
+      }
+    ]
+  }
+}

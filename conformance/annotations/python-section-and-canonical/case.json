@@ -1,0 +1,83 @@
+{
+  "kind": "annotation",
+  "description": "Python: module docstring of a normal file (file level), `HIH:` section with a continuation (ends at the blank line), canonical lines in a method docstring.",
+  "language": "python",
+  "file": "src/billing/discount.py",
+  "expected": {
+    "records": [
+      {
+        "key": "intent",
+        "value": "Framework agreement customers’ discount rules.",
+        "target": {
+          "kind": "file",
+          "file": "src/billing/discount.py",
+          "line": 4
+        },
+        "source": "inline",
+        "form": "python_section"
+      },
+      {
+        "key": "intent",
+        "value": "Framework agreement customers get tiered discounts according to the contract, not according to the catalog.",
+        "target": {
+          "kind": "function",
+          "symbol": "billing.discount.calculate_discount",
+          "file": "src/billing/discount.py",
+          "line": 12
+        },
+        "source": "inline",
+        "form": "python_section"
+      },
+      {
+        "key": "adr",
+        "value": "ADR-0007",
+        "note": "Persistence only through the repository layer",
+        "target": {
+          "kind": "function",
+          "symbol": "billing.discount.calculate_discount",
+          "file": "src/billing/discount.py",
+          "line": 14
+        },
+        "source": "inline",
+        "form": "python_section"
+      },
+      {
+        "key": "invariant",
+        "value": "Discount never > 30 %",
+        "target": {
+          "kind": "function",
+          "symbol": "billing.discount.calculate_discount",
+          "file": "src/billing/discount.py",
+          "line": 15
+        },
+        "source": "inline",
+        "form": "python_section"
+      },
+      {
+        "key": "adr",
+        "value": "ADR-0007",
+        "target": {
+          "kind": "method",
+          "symbol": "billing.discount.DiscountService.calculate",
+          "file": "src/billing/discount.py",
+          "line": 27
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "hih",
+        "value": "HIH-7k3f2q",
+        "note": "Tiered discount",
+        "target": {
+          "kind": "method",
+          "symbol": "billing.discount.DiscountService.calculate",
+          "file": "src/billing/discount.py",
+          "line": 28
+        },
+        "source": "inline",
+        "form": "canonical"
+      }
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "schema",
+  "description": "Own error class without a name.",
+  "schema": "lesson",
+  "document": {
+    "id": "LL-4mq7tz",
+    "title": "Coding Agent bypasses the repository layer",
+    "status": "open",
+    "created": "2026-10-19",
+    "observation": {
+      "text": "Direct Eloquent access in the DiscountService instead of the ContractRepository.",
+      "refs": [
+        "3f2a9c1",
+        "HIH-7k3f2q"
+      ]
+    },
+    "mechanism": {
+      "kind": "own_class"
+    },
+    "root_cause": {
+      "category": "spec_too_vague",
+      "text": "The HIH named ADR-0007, but not the affected interface."
+    },
+    "conflict_with": "adl_decision",
+    "conflicting_adr": "ADR-0007",
+    "affected_agent": "requirements_agent",
+    "affected_source": "spec_templates",
+    "correction": "HIH template: name the affected interfaces for every ADR.",
+    "origin_hih": "HIH-7k3f2q"
+  },
+  "expected": {
+    "valid": false
+  }
+}

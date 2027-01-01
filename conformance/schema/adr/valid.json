@@ -1,0 +1,21 @@
+{
+  "kind": "schema",
+  "description": "Accepted ADR.",
+  "schema": "adr",
+  "document": {
+    "id": "ADR-0007",
+    "title": "Persistence only through the repository layer",
+    "status": "accepted",
+    "date": "2026-09-01",
+    "scope": [
+      "backend",
+      "persistence"
+    ],
+    "supersedes": [
+      "ADR-0003"
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

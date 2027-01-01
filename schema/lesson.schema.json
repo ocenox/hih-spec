@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hih.heptams.org/spec/0.7/schema/lesson.schema.json",
+  "title": "Lesson / AI error ticket",
+  "description": "A persistent, searchable ticket per class of AI error (chapter 5.34). In local mode the file `.hih/lessons/LL-4mq7tz.yaml`. A ticket counts as done only when the cause has been fixed structurally in the right knowledge source and confirmed in the check sprint.",
+  "type": "object",
+  "required": ["id", "title", "status", "observation", "mechanism", "root_cause", "conflict_with", "affected_agent", "affected_source", "correction"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/lessonId" },
+    "title": { "$ref": "common.schema.json#/$defs/nonEmptyText" },
+    "status": {
+      "description": "`open`: recorded. `addressed`: correction made in the knowledge source. `confirmed`: confirmed in the check sprint that it works. `ineffective`: the correction does not work, a new root cause hypothesis is needed.",
+      "enum": ["open", "addressed", "confirmed", "ineffective"]
+    },
+    "created": { "$ref": "common.schema.json#/$defs/date" },
+    "observation": {
+      "description": "What exactly the agent did wrong, with a reference to code or spec.",
+      "type": "object",
+      "required": ["text"],
+      "properties": {
+        "text": { "$ref": "common.schema.json#/$defs/nonEmptyText" },
+        "refs": {
+          "description": "References: commit, file:line, merge request, HIH ID.",
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "additionalProperties": false
+    },
+    "mechanism": {
+      "description": "Assignment to one of the five error mechanisms (chapter 3.24) or an own class.",
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "attention_distribution",
+            "stochastic_sampling",
+            "assumption_propagation",
+            "training_bias",
+            "existing_code_dominance",
+            "own_class"
+          ]
+        },
+        "class_name": {
+          "description": "Name of the own error class. Required for `own_class`.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "own_class" } } },
+          "then": { "required": ["class_name"] }
+        }
+      ]
+    },
+    "root_cause": {
+      "description": "Root cause hypothesis: why the agent decided this way.",
+      "type": "object",
+      "required": ["category", "text"],
+      "properties": {
+        "category": {
+          "enum": [
+            "spec_too_vague",
+            "constitution_gap",
+            "skill_outdated",
+            "stack_mainstream",
+            "wrong_model",
+            "context_overload",
+            "other"
+          ]
+        },
+        "text": { "$ref": "common.schema.json#/$defs/nonEmptyText" }
+      },
+      "additionalProperties": false
+    },
+    "conflict_with": {
+      "description": "Does the behavior contradict an instruction (spec, constitution), an ADL decision or neither of them?",
+      "enum": ["instruction", "adl_decision", "none"]
+    },
+    "conflicting_adr": {
+      "description": "Required for `conflict_with: adl_decision`.",
+      "$ref": "common.schema.json#/$defs/adrId"
+    },
+    "affected_agent": { "enum": ["requirements_agent", "coding_agent"] },
+    "affected_source": {
+      "description": "The knowledge source that is improved. Coding Agent: `constitution`, `skills_patterns`, `stack_conventions`. Requirements Agent: `spec_templates`, `ears_patterns`, `acceptance_patterns`, `project_knowledge_log`, `adl`.",
+      "enum": [
+        "constitution",
+        "skills_patterns",
+        "stack_conventions",
+        "spec_templates",
+        "ears_patterns",
+        "acceptance_patterns",
+        "project_knowledge_log",
+        "adl"
+      ]
+    },
+    "correction": {
+      "description": "Proposed or implemented correction to the knowledge source.",
+      "$ref": "common.schema.json#/$defs/nonEmptyText"
+    },
+    "check_sprint": {
+      "description": "Sprint or period in which it is checked whether the correction works.",
+      "type": "string",
+      "minLength": 1
+    },
+    "resulting_adr": {
+      "description": "New or revised ADR, if the cause is an architecture decision.",
+      "$ref": "common.schema.json#/$defs/adrId"
+    },
+    "origin_hih": {
+      "description": "HIH whose implementation or falsification led to the lesson.",
+      "$ref": "common.schema.json#/$defs/hihId"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "conflict_with": { "const": "adl_decision" } }, "required": ["conflict_with"] },
+      "then": { "required": ["conflicting_adr"] }
+    },
+    {
+      "if": { "properties": { "affected_agent": { "const": "coding_agent" } }, "required": ["affected_agent"] },
+      "then": { "properties": { "affected_source": { "enum": ["constitution", "skills_patterns", "stack_conventions"] } } }
+    },
+    {
+      "if": { "properties": { "affected_agent": { "const": "requirements_agent" } }, "required": ["affected_agent"] },
+      "then": { "properties": { "affected_source": { "enum": ["spec_templates", "ears_patterns", "acceptance_patterns", "project_knowledge_log", "adl"] } } }
+    },
+    {
+      "if": { "properties": { "status": { "enum": ["addressed", "confirmed", "ineffective"] } }, "required": ["status"] },
+      "then": { "required": ["check_sprint"] }
+    }
+  ]
+}

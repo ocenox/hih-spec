@@ -1,0 +1,14 @@
+{
+  "kind": "schema",
+  "description": "Since v0.6.1: agents may change ADRs as a proposal (same as the default).",
+  "schema": "project-config",
+  "document": {
+    "spec": "0.6",
+    "project": "todo",
+    "store": "local",
+    "adl_protection": "propose"
+  },
+  "expected": {
+    "valid": true
+  }
+}

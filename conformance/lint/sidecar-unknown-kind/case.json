@@ -1,0 +1,44 @@
+{
+  "kind": "lint",
+  "description": "Sidecar file: `## Note: …` is free text (uppercase letter), `## functon: …` is a symbol heading with an unknown kind and therefore HIH001; its `@hih` line produces no record.",
+  "config": {
+    "spec": "0.5",
+    "level": 1
+  },
+  "adl": [
+    {
+      "id": "ADR-0007",
+      "title": "Persistence only through the repository layer",
+      "status": "accepted",
+      "date": "2026-09-01"
+    },
+    {
+      "id": "ADR-0003",
+      "title": "Active Record in Services",
+      "status": "superseded",
+      "date": "2025-02-10",
+      "superseded_by": "ADR-0007"
+    }
+  ],
+  "hihs": [],
+  "files": [
+    {
+      "path": "rules/tariff.prolog",
+      "language": "prolog"
+    },
+    {
+      "path": "rules/tariff.prolog.hih.md",
+      "language": "sidecar"
+    }
+  ],
+  "expected": {
+    "findings": [
+      {
+        "code": "HIH001",
+        "severity": "error",
+        "file": "rules/tariff.prolog.hih.md",
+        "line": 7
+      }
+    ]
+  }
+}

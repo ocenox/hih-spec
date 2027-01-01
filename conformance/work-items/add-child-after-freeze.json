@@ -1,0 +1,77 @@
+{
+  "kind": "work_item",
+  "description": "New task under story 23 after the approval: not included.",
+  "tree": [
+    {
+      "key": "10",
+      "parent": null,
+      "level": "epic",
+      "state": "open"
+    },
+    {
+      "key": "23",
+      "parent": "10",
+      "level": "story",
+      "state": "open"
+    },
+    {
+      "key": "24",
+      "parent": "23",
+      "level": "task",
+      "state": "open"
+    },
+    {
+      "key": "25",
+      "parent": "23",
+      "level": "task",
+      "state": "open"
+    },
+    {
+      "key": "26",
+      "parent": "23",
+      "level": "task",
+      "state": "closed"
+    },
+    {
+      "key": "30",
+      "parent": "10",
+      "level": "story",
+      "state": "open"
+    },
+    {
+      "key": "31",
+      "parent": "30",
+      "level": "task",
+      "state": "open"
+    },
+    {
+      "key": "40",
+      "parent": null,
+      "level": "epic",
+      "state": "open"
+    }
+  ],
+  "hihs": [
+    {
+      "id": "HIH-7k3f2q",
+      "status": "verified",
+      "work_item": "23",
+      "covered_items": [
+        "24",
+        "25"
+      ]
+    }
+  ],
+  "action": {
+    "type": "add_child",
+    "hih": "HIH-7k3f2q",
+    "key": "27",
+    "parent": "23"
+  },
+  "expected": {
+    "covered_items": [
+      "24",
+      "25"
+    ]
+  }
+}

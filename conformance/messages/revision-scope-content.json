@@ -1,0 +1,180 @@
+{
+  "kind": "message",
+  "description": "Include a new child item after the approval through a content revision.",
+  "hih": {
+    "spec_version": "0.2.0",
+    "id": "HIH-7k3f2q",
+    "title": "Tiered discount for framework agreement customers",
+    "status": "verified",
+    "version": 3,
+    "work_item": {
+      "system": "hih-server",
+      "key": "23",
+      "level": "story",
+      "title": "Tiered discount"
+    },
+    "covered_items": [
+      {
+        "key": "24",
+        "level": "task"
+      },
+      {
+        "key": "25",
+        "level": "task"
+      }
+    ],
+    "base_commit": "3f2a9c1",
+    "participants": {
+      "stakeholders": [
+        "petra.po"
+      ],
+      "developers": [
+        "dev.dana"
+      ],
+      "architects": [
+        "arch.anton"
+      ]
+    },
+    "requirement": {
+      "what": "Framework agreement customers get the tiered discount agreed in the contract when they order.",
+      "why": "Sales grants discounts manually today; wrong discounts lead to credit notes and disputes."
+    },
+    "acceptance_criteria": [
+      {
+        "id": "AC-1",
+        "pattern": "event_driven",
+        "text": "When a framework agreement customer submits an order, the system shall calculate the tiered discount according to the contract."
+      },
+      {
+        "id": "AC-2",
+        "pattern": "unwanted_behaviour",
+        "text": "If cumulative tiers add up to more than 30 %, then the system shall limit the discount to 30 %."
+      }
+    ],
+    "applied_decisions": [
+      {
+        "adr": "ADR-0007",
+        "reason": "Contract data is read only through the ContractRepository."
+      }
+    ],
+    "knowledge_context": [
+      {
+        "ref": "Billing\\DiscountService::calculateDiscount",
+        "source": "annotation"
+      }
+    ],
+    "implementation": {
+      "approach": "Extend DiscountService with contract tiers; tiers from the ContractRepository.",
+      "interfaces": [
+        "Billing\\DiscountService::calculateDiscount"
+      ],
+      "boundaries": [
+        "No change to the catalog price module"
+      ]
+    },
+    "assumptions": [
+      "A customer has at most one active framework agreement."
+    ],
+    "open_questions": [
+      {
+        "id": "Q-1",
+        "text": "Does the discount also apply to shipping costs?",
+        "resolved": true,
+        "answer": "No."
+      }
+    ],
+    "falsification_criteria": [
+      {
+        "id": "F-1",
+        "text": "The hypothesis is falsified if framework agreement customers still need manual credit notes after the introduction."
+      }
+    ],
+    "expected_annotations": [
+      {
+        "target": "Billing\\DiscountService::calculateDiscount",
+        "keys": {
+          "intent": "changed",
+          "adr": [
+            "ADR-0007"
+          ],
+          "invariant": [
+            "Discount never > 30 %"
+          ],
+          "hih": [
+            "HIH-7k3f2q"
+          ]
+        }
+      }
+    ],
+    "status_log": [
+      {
+        "at": "2026-10-18T08:00:00Z",
+        "transition": "create",
+        "from": "draft",
+        "to": "draft",
+        "actor": {
+          "kind": "requirements_agent",
+          "name": "hih-requirements"
+        },
+        "version": 1
+      }
+    ]
+  },
+  "thread": [],
+  "adl": [
+    {
+      "id": "ADR-0007",
+      "title": "Persistence only through the repository layer",
+      "status": "accepted",
+      "date": "2026-09-01",
+      "scope": [
+        "backend",
+        "persistence"
+      ],
+      "supersedes": [
+        "ADR-0003"
+      ]
+    },
+    {
+      "id": "ADR-0003",
+      "title": "Active Record in Services",
+      "status": "superseded",
+      "date": "2025-02-10",
+      "superseded_by": "ADR-0007"
+    },
+    {
+      "id": "ADR-0011",
+      "title": "Batch runs are idempotent",
+      "status": "proposed",
+      "date": "2026-10-01"
+    }
+  ],
+  "message": {
+    "id": "M-6",
+    "hih": "HIH-7k3f2q",
+    "hih_version": 3,
+    "type": "hih_revision",
+    "author": {
+      "kind": "human",
+      "name": "petra.po",
+      "role": "stakeholder"
+    },
+    "created_at": "2026-10-20T10:00:00Z",
+    "revision": {
+      "from_version": 3,
+      "to_version": 4,
+      "changed_sections": [
+        "covered_items"
+      ],
+      "change_kind": "content",
+      "reason": "Task 31 belongs to it."
+    }
+  },
+  "expected": {
+    "accepted": true,
+    "transition": "revise_content",
+    "status_after": "in_review",
+    "blocked_after": false,
+    "version_after": 4
+  }
+}

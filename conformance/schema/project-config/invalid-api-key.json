@@ -1,0 +1,17 @@
+{
+  "kind": "schema",
+  "description": "Credentials never belong in the project configuration.",
+  "schema": "project-config",
+  "document": {
+    "spec": "0.3",
+    "project": "todo",
+    "store": "server",
+    "server": {
+      "url": "https://hih.example.com",
+      "api_key": "secret"
+    }
+  },
+  "expected": {
+    "valid": false
+  }
+}

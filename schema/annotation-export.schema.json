@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hih.heptams.org/spec/0.7/schema/annotation-export.schema.json",
+  "title": "Annotations-Export",
+  "description": "Output of `hih export --json` and payload of the CI ingest to the server. The server sees no source code, only this metadata.",
+  "type": "object",
+  "required": [
+    "spec_version",
+    "repository",
+    "commit",
+    "generated_at",
+    "records"
+  ],
+  "properties": {
+    "spec_version": {
+      "$ref": "common.schema.json#/$defs/specVersion"
+    },
+    "repository": {
+      "description": "Identifier of the repository, e.g. `hih/hih-server` or the clone URL without credentials.",
+      "type": "string",
+      "minLength": 1
+    },
+    "branch": {
+      "type": "string",
+      "minLength": 1
+    },
+    "commit": {
+      "$ref": "common.schema.json#/$defs/commitHash"
+    },
+    "base_commit": {
+      "description": "For an incremental export: state against which the delta was computed. Missing for a full export.",
+      "$ref": "common.schema.json#/$defs/commitHash"
+    },
+    "generated_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "files": {
+      "description": "For an incremental export: all files parsed again. The receiver replaces the records of exactly these files; files without records are emptied.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "annotation.schema.json"
+      }
+    },
+    "adl": {
+      "description": "Optional: the ADL of the repository at the commit, so that the server mirrors it (read-only). One entry per ADR file under `.hih/adl/`.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "frontmatter"
+        ],
+        "properties": {
+          "path": {
+            "description": "Path relative to the repository.",
+            "type": "string",
+            "minLength": 1
+          },
+          "frontmatter": {
+            "$ref": "adr.schema.json"
+          },
+          "body": {
+            "description": "Markdown text below the frontmatter.",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "base_commit"
+        ]
+      },
+      "then": {
+        "required": [
+          "files"
+        ]
+      }
+    }
+  ]
+}

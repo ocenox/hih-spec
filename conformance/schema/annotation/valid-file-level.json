@@ -1,0 +1,18 @@
+{
+  "kind": "schema",
+  "description": "Annotation at file level without a symbol.",
+  "schema": "annotation",
+  "document": {
+    "key": "intent",
+    "value": "Each tenant’s daily close.",
+    "target": {
+      "kind": "file",
+      "file": "sql/daily_close.sql",
+      "line": 1
+    },
+    "source": "inline"
+  },
+  "expected": {
+    "valid": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "schema",
+  "description": "Status superseded without superseded_by.",
+  "schema": "adr",
+  "document": {
+    "id": "ADR-0003",
+    "title": "Active Record in Services",
+    "status": "superseded",
+    "date": "2025-02-10"
+  },
+  "expected": {
+    "valid": false
+  }
+}

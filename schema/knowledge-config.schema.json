@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hih.heptams.org/spec/0.7/schema/knowledge-config.schema.json",
+  "title": "Configuration of the Project Knowledge Log",
+  "description": "Contents of `.hih/knowledge/config.yml` (`docs/annotations.md`, section 6). Controls which annotations are mandatory and how strictly `hih lint` checks.",
+  "type": "object",
+  "required": [
+    "spec",
+    "level"
+  ],
+  "properties": {
+    "spec": {
+      "description": "Spec version as `Major.Minor`, e.g. `\"0.3\"`.",
+      "type": "string",
+      "pattern": "^0\\.[2-7]$"
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9+#-]*$"
+      }
+    },
+    "paths": {
+      "type": "object",
+      "properties": {
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "level": {
+      "description": "Level 0–3, see `rules/lint-rules.yaml`.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "required": {
+      "type": "object",
+      "properties": {
+        "intent": {
+          "enum": [
+            "none",
+            "public",
+            "all"
+          ]
+        },
+        "module_intent": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "hih_tag_policy": {
+      "enum": [
+        "contract",
+        "every-change"
+      ],
+      "default": "contract"
+    },
+    "sidecar": {
+      "description": "Files in sidecar mode (since v0.5): their knowledge is in `<file>.hih.md` instead of inline. Files without a binding are always in sidecar mode.",
+      "type": "object",
+      "properties": {
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "external_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

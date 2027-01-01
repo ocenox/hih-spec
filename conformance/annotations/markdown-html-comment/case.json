@@ -1,0 +1,32 @@
+{
+  "kind": "annotation",
+  "description": "Markdown: HTML comments at block level, also multi-line; inline code and code blocks are not comments. File level only.",
+  "language": "markdown",
+  "file": "docs/operations.md",
+  "expected": {
+    "records": [
+      {
+        "key": "intent",
+        "value": "The application’s operations manual.",
+        "target": {
+          "kind": "file",
+          "file": "docs/operations.md",
+          "line": 3
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "domain",
+        "value": "Operations",
+        "target": {
+          "kind": "file",
+          "file": "docs/operations.md",
+          "line": 12
+        },
+        "source": "inline",
+        "form": "canonical"
+      }
+    ]
+  }
+}

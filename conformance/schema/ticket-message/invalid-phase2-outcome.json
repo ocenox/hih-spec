@@ -1,0 +1,25 @@
+{
+  "kind": "schema",
+  "description": "Phase 2 with outcome confirmed (phase 4 only).",
+  "schema": "ticket-message",
+  "document": {
+    "id": "M-7",
+    "hih": "HIH-7k3f2q",
+    "hih_version": 3,
+    "type": "verification_result",
+    "author": {
+      "kind": "human",
+      "name": "petra.po",
+      "role": "stakeholder"
+    },
+    "created_at": "2026-10-20T10:00:00Z",
+    "verification": {
+      "phase": 2,
+      "outcome": "confirmed",
+      "reason": "OK."
+    }
+  },
+  "expected": {
+    "valid": false
+  }
+}

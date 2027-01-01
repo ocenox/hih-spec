@@ -1,0 +1,34 @@
+{
+  "kind": "annotation",
+  "description": "The header Javadoc of `package-info.java` applies to the package (`kind: module`, `symbol` = package name).",
+  "language": "java",
+  "file": "src/main/java/com/acme/billing/package-info.java",
+  "expected": {
+    "records": [
+      {
+        "key": "intent",
+        "value": "Invoices, discounts and credit notes.",
+        "target": {
+          "kind": "module",
+          "symbol": "com.acme.billing",
+          "file": "src/main/java/com/acme/billing/package-info.java",
+          "line": 4
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "adr",
+        "value": "ADR-0007",
+        "target": {
+          "kind": "module",
+          "symbol": "com.acme.billing",
+          "file": "src/main/java/com/acme/billing/package-info.java",
+          "line": 5
+        },
+        "source": "inline",
+        "form": "canonical"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "schema",
+  "description": "Since v0.7.6: an empty list states that the project has no API.",
+  "schema": "project-config",
+  "document": {
+    "spec": "0.7",
+    "project": "todo",
+    "store": "local",
+    "openapi": []
+  },
+  "expected": {
+    "valid": true
+  }
+}

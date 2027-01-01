@@ -1,0 +1,22 @@
+{
+  "kind": "schema",
+  "description": "adr record on a method.",
+  "schema": "annotation",
+  "document": {
+    "key": "adr",
+    "value": "ADR-0007",
+    "note": "Persistence only through the repository layer",
+    "target": {
+      "kind": "method",
+      "symbol": "Billing\\DiscountService::calculateDiscount",
+      "file": "src/Billing/DiscountService.php",
+      "line": 14
+    },
+    "source": "inline",
+    "form": "canonical",
+    "commit": "3f2a9c1"
+  },
+  "expected": {
+    "valid": true
+  }
+}

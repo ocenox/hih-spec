@@ -1,0 +1,30 @@
+# Classification of revisions: content or editorial
+#
+# Source: docs/method.md (status machine), hih-server 01-server-and-data.md 4.7.
+# If a revision changes at least one section from `content_sections`, it MUST be `content`.
+# Otherwise it is `editorial` by default; the requirements role may raise it to `content`,
+# never the other way round.
+
+spec_version: 0.7.11
+
+content_sections:
+  - work_item
+  - covered_items
+  - requirement
+  - acceptance_criteria
+  - applied_decisions
+  - falsification_criteria
+
+editorial_sections:
+  - title
+  - base_commit
+  - participants
+  - knowledge_context
+  - implementation
+  - assumptions
+  - open_questions
+  - expected_annotations
+
+effects:
+  content: Status verified/implemented → in_review (transition `revise_content`). The Coding Agent is notified.
+  editorial: no status change, version +1, logged.

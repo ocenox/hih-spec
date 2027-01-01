@@ -1,0 +1,62 @@
+{
+  "kind": "annotation",
+  "description": "Java file under `sidecar.include`: knowledge from the sidecar file, symbols are declarations of the target file.",
+  "language": "java",
+  "file": "legacy/src/Tariff.java",
+  "sidecar": "legacy/src/Tariff.java.hih.md",
+  "config": {
+    "spec": "0.5",
+    "languages": [
+      "java"
+    ],
+    "level": 1,
+    "sidecar": {
+      "include": [
+        "legacy/**"
+      ]
+    }
+  },
+  "expected": {
+    "records": [
+      {
+        "key": "intent",
+        "value": "Tariff classification by revenue.",
+        "target": {
+          "kind": "class",
+          "symbol": "de.acme.tariff.Tariff",
+          "file": "legacy/src/Tariff.java",
+          "line": 5
+        },
+        "source": "sidecar",
+        "sidecar": "legacy/src/Tariff.java.hih.md",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "Returns the tariff level for the revenue.",
+        "target": {
+          "kind": "method",
+          "symbol": "de.acme.tariff.Tariff#level",
+          "file": "legacy/src/Tariff.java",
+          "line": 9
+        },
+        "source": "sidecar",
+        "sidecar": "legacy/src/Tariff.java.hih.md",
+        "form": "canonical"
+      },
+      {
+        "key": "invariant",
+        "value": "Level is 1 or 2",
+        "target": {
+          "kind": "method",
+          "symbol": "de.acme.tariff.Tariff#level",
+          "file": "legacy/src/Tariff.java",
+          "line": 10
+        },
+        "source": "sidecar",
+        "sidecar": "legacy/src/Tariff.java.hih.md",
+        "form": "canonical"
+      }
+    ]
+  }
+}

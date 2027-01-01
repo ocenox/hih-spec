@@ -1,0 +1,33 @@
+{
+  "kind": "annotation",
+  "description": "SQL: a header comment that is separated from the first declaration by a blank line applies to the file (§5 rule 2).",
+  "language": "sql",
+  "file": "sql/daily_close.sql",
+  "expected": {
+    "records": [
+      {
+        "key": "intent",
+        "value": "Each tenant’s daily close.",
+        "target": {
+          "kind": "file",
+          "file": "sql/daily_close.sql",
+          "line": 1
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "adr",
+        "value": "ADR-0011",
+        "note": "Batch runs are idempotent",
+        "target": {
+          "kind": "file",
+          "file": "sql/daily_close.sql",
+          "line": 2
+        },
+        "source": "inline",
+        "form": "canonical"
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "kind": "annotation",
+  "description": "SQL: table, view, function with a PL/pgSQL body and procedure, recognized by `CREATE [OR REPLACE] <kind> <name>` even where the grammar does not fully know the dialect; `--` and `/* */`.",
+  "language": "sql",
+  "file": "sql/billing.sql",
+  "expected": {
+    "records": [
+      {
+        "key": "intent",
+        "value": "Each tenant’s invoices.",
+        "target": {
+          "kind": "class",
+          "symbol": "billing.invoice",
+          "file": "sql/billing.sql",
+          "line": 1
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "Open items.",
+        "target": {
+          "kind": "class",
+          "symbol": "billing.open_items",
+          "file": "sql/billing.sql",
+          "line": 6
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "Each tenant’s daily close.",
+        "target": {
+          "kind": "function",
+          "symbol": "billing.daily_close",
+          "file": "sql/billing.sql",
+          "line": 9
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "adr",
+        "value": "ADR-0011",
+        "note": "Batch runs are idempotent",
+        "target": {
+          "kind": "function",
+          "symbol": "billing.daily_close",
+          "file": "sql/billing.sql",
+          "line": 10
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "Starts the daily close.",
+        "target": {
+          "kind": "function",
+          "symbol": "billing.run_close",
+          "file": "sql/billing.sql",
+          "line": 17
+        },
+        "source": "inline",
+        "form": "canonical"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "schema",
+  "description": "Local mode.",
+  "schema": "project-config",
+  "document": {
+    "spec": "0.3",
+    "project": "greenfield-todo",
+    "store": "local"
+  },
+  "expected": {
+    "valid": true
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "annotation",
+  "description": "A syntax error in the middle of the file does not prevent the annotations before and after it from being read (since v0.5).",
+  "language": "python",
+  "file": "src/demo/broken.py",
+  "expected": {
+    "records": [
+      {
+        "key": "intent",
+        "value": "Works.",
+        "target": {
+          "kind": "function",
+          "symbol": "demo.broken.ok",
+          "file": "src/demo/broken.py",
+          "line": 2
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "After the error.",
+        "target": {
+          "kind": "class",
+          "symbol": "demo.broken.Later",
+          "file": "src/demo/broken.py",
+          "line": 10
+        },
+        "source": "inline",
+        "form": "canonical"
+      }
+    ]
+  }
+}

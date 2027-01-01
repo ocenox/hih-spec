@@ -1,0 +1,98 @@
+{
+  "kind": "lint",
+  "description": "Level 1: unknown ADR (HIH002), superseded ADR (HIH003 as warning), unknown HIH (HIH004).",
+  "config": {
+    "spec": "0.2",
+    "languages": [
+      "php"
+    ],
+    "level": 1
+  },
+  "adl": [
+    {
+      "id": "ADR-0007",
+      "title": "Persistence only through the repository layer",
+      "status": "accepted",
+      "date": "2026-09-01"
+    },
+    {
+      "id": "ADR-0003",
+      "title": "Active Record in Services",
+      "status": "superseded",
+      "date": "2025-02-10",
+      "superseded_by": "ADR-0007"
+    }
+  ],
+  "hihs": [
+    {
+      "spec_version": "0.2.0",
+      "id": "HIH-7k3f2q",
+      "title": "Tiered discount for framework agreement customers",
+      "status": "verified",
+      "version": 3,
+      "base_commit": "3f2a9c1",
+      "requirement": {
+        "what": "Tiered discount according to the contract.",
+        "why": "Avoid manual credit notes."
+      },
+      "acceptance_criteria": [
+        {
+          "id": "AC-1",
+          "pattern": "event_driven",
+          "text": "When … shall …"
+        }
+      ],
+      "falsification_criteria": [
+        {
+          "id": "F-1",
+          "text": "Still manual credit notes."
+        }
+      ],
+      "expected_annotations": [
+        {
+          "target": "Billing\\DiscountService::calculateDiscount",
+          "keys": {
+            "intent": "required",
+            "adr": [
+              "ADR-0007"
+            ],
+            "invariant": [
+              "Discount never > 30 %"
+            ],
+            "hih": [
+              "HIH-7k3f2q"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "src/Billing/Refs.php",
+      "language": "php"
+    }
+  ],
+  "expected": {
+    "findings": [
+      {
+        "code": "HIH002",
+        "severity": "error",
+        "file": "src/Billing/Refs.php",
+        "line": 7
+      },
+      {
+        "code": "HIH003",
+        "severity": "warning",
+        "file": "src/Billing/Refs.php",
+        "line": 8
+      },
+      {
+        "code": "HIH004",
+        "severity": "error",
+        "file": "src/Billing/Refs.php",
+        "line": 9
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "kind": "annotation",
+  "description": "HCL/Terraform: symbols as Terraform addresses (`resource`, `module`, `var`, `local`, `output`); comments with `#`, `//` and `/* */`.",
+  "language": "hcl",
+  "file": "infra/main.tf",
+  "expected": {
+    "records": [
+      {
+        "key": "intent",
+        "value": "The application’s log storage.",
+        "target": {
+          "kind": "resource",
+          "symbol": "aws_s3_bucket.logs",
+          "file": "infra/main.tf",
+          "line": 1
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "boundary",
+        "value": "No public IPs",
+        "target": {
+          "kind": "resource",
+          "symbol": "module.vpc",
+          "file": "infra/main.tf",
+          "line": 6
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "Target region.",
+        "target": {
+          "kind": "property",
+          "symbol": "var.region",
+          "file": "infra/main.tf",
+          "line": 11
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "All resources’ prefix.",
+        "target": {
+          "kind": "constant",
+          "symbol": "local.prefix",
+          "file": "infra/main.tf",
+          "line": 17
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "The application’s address.",
+        "target": {
+          "kind": "property",
+          "symbol": "output.url",
+          "file": "infra/main.tf",
+          "line": 21
+        },
+        "source": "inline",
+        "form": "canonical"
+      }
+    ]
+  }
+}

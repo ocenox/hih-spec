@@ -1,0 +1,46 @@
+{
+  "kind": "annotation",
+  "description": "TSDoc on an exported function and single-line doc comment on a method (`*/` does not belong to the value). Symbol = path without extension, colon, name.",
+  "language": "typescript",
+  "file": "src/inventory/availability.ts",
+  "expected": {
+    "records": [
+      {
+        "key": "intent",
+        "value": "Checks an order’s availability before it is accepted.",
+        "target": {
+          "kind": "function",
+          "symbol": "src/inventory/availability:checkAvailability",
+          "file": "src/inventory/availability.ts",
+          "line": 4
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "boundary",
+        "value": "No direct access to the warehouse schema, only through InventoryApi.",
+        "target": {
+          "kind": "function",
+          "symbol": "src/inventory/availability:checkAvailability",
+          "file": "src/inventory/availability.ts",
+          "line": 5
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "invariant",
+        "value": "Stock never becomes negative",
+        "target": {
+          "kind": "method",
+          "symbol": "src/inventory/availability:StockService.reserve",
+          "file": "src/inventory/availability.ts",
+          "line": 12
+        },
+        "source": "inline",
+        "form": "canonical"
+      }
+    ]
+  }
+}

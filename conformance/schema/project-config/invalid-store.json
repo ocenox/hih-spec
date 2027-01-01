@@ -1,0 +1,13 @@
+{
+  "kind": "schema",
+  "description": "There is no mixed mode.",
+  "schema": "project-config",
+  "document": {
+    "spec": "0.3",
+    "project": "todo",
+    "store": "hybrid"
+  },
+  "expected": {
+    "valid": false
+  }
+}

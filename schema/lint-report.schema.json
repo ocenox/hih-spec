@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hih.heptams.org/spec/0.7/schema/lint-report.schema.json",
+  "title": "Lint-Bericht",
+  "description": "Output of `hih lint --format json`. The conformance tests in `conformance/lint/` compare against `findings`.",
+  "type": "object",
+  "required": ["spec_version", "level", "findings"],
+  "properties": {
+    "spec_version": { "$ref": "common.schema.json#/$defs/specVersion" },
+    "level": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "active_hih": { "$ref": "common.schema.json#/$defs/hihId" },
+    "skipped_rules": {
+      "description": "Rules that did not run because an input (`needs`) was missing.",
+      "type": "array",
+      "items": { "type": "string", "pattern": "^HIH[0-9]{3}$" }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "severity", "file", "line", "message"],
+        "properties": {
+          "code": { "type": "string", "pattern": "^HIH[0-9]{3}$" },
+          "severity": { "enum": ["error", "warning"] },
+          "file": { "type": "string", "minLength": 1 },
+          "line": { "type": "integer", "minimum": 1 },
+          "symbol": { "type": "string" },
+          "message": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

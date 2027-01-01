@@ -1,0 +1,58 @@
+# Work items (tickets) and their relation to the HIH
+#
+# The ticket cascade (e.g. epic → story → task, or book → chapter → page → sentence) belongs to the
+# ticket system: hih-server or a connected system such as Jira. The project configures levels, names
+# and depth. The HIH has no hierarchy of its own. It is attached to exactly one work item at any
+# level and covers its open child items.
+#
+# Check order when creating an HIH, the first violation determines the error code:
+#   1. work item exists                               -> unknown_work_item
+#   2. work item is open                              -> work_item_closed
+#   3. no overlap with an active HIH                  -> overlap (+ ID of the other HIH)
+
+spec_version: 0.7.11
+
+hierarchy:
+  owner: ticket_system            # hih-server or an external system, not the spec
+  levels: configurable            # per project, any number of levels with their own names
+  default_levels: [epic, story, task]
+  item_states: [open, closed]     # for the spec only open/closed counts; finer statuses are up to the ticket system
+
+anchor:
+  description: An HIH is attached to exactly one work item (`work_item`), at any level.
+  scope: work_item and covered_items
+
+active_states: [draft, in_review, verified, implemented]
+
+overlap:
+  description: >-
+    As long as an HIH is active, no second one may be created in the same subtree. There is an overlap
+    if the new work item is the work item of an active HIH, is below it or is above it.
+  rule: new_item in subtree(active.work_item) or active.work_item in subtree(new_item)
+
+coverage:
+  on_create: covered_items = all open descendants of work_item (all levels below it), in tree order
+  until_frozen:
+    states: [draft, in_review]
+    description: >-
+      New open descendants are added automatically, closed ones drop out. Every such change
+      is a saved change of the HIH (version +1).
+  frozen_from: verified
+  after_frozen: >-
+    covered_items no longer changes by itself. New child items do not belong to the HIH unless they are
+    included through a content revision (section `covered_items`). Because of the overlap rule, no separate
+    HIH can be created for them as long as this HIH is active.
+
+completion:
+  confirmed: work_item and all covered_items are closed
+  falsified: nothing is closed; the items can be taken up again in a new HIH
+
+local_mode:
+  description: >-
+    Without a server, `work_item` points to an external ticket or is missing. The Requirements Agent then
+    maintains `covered_items`; overlap is checked only by whoever knows the tree (server or adapter).
+
+error_codes:
+  unknown_work_item: Work item not found.
+  work_item_closed: Work item is already closed.
+  overlap: There is already an active HIH in the same subtree; its ID is included.

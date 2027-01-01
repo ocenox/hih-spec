@@ -1,0 +1,43 @@
+{
+  "kind": "annotation",
+  "description": "YAML: file level only; `#` in a string is not a comment.",
+  "language": "yaml",
+  "file": "ci/deploy.yml",
+  "expected": {
+    "records": [
+      {
+        "key": "intent",
+        "value": "Production’s deploy pipeline.",
+        "target": {
+          "kind": "file",
+          "file": "ci/deploy.yml",
+          "line": 1
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "adr",
+        "value": "ADR-0011",
+        "target": {
+          "kind": "file",
+          "file": "ci/deploy.yml",
+          "line": 2
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "boundary",
+        "value": "Only through the runner deploy-host",
+        "target": {
+          "kind": "file",
+          "file": "ci/deploy.yml",
+          "line": 5
+        },
+        "source": "inline",
+        "form": "canonical"
+      }
+    ]
+  }
+}

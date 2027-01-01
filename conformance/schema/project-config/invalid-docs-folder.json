@@ -1,0 +1,14 @@
+{
+  "kind": "schema",
+  "description": "Since v0.7.3: the folder of the generated specification is inside the project.",
+  "schema": "project-config",
+  "document": {
+    "spec": "0.7",
+    "project": "todo",
+    "store": "local",
+    "docs_folder": "../specification"
+  },
+  "expected": {
+    "valid": false
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "annotation",
+  "description": "Go: the package comment in `doc.go` applies to the package (`kind: module`, `symbol` = directory).",
+  "language": "go",
+  "file": "internal/billing/doc.go",
+  "expected": {
+    "records": [
+      {
+        "key": "intent",
+        "value": "The orders’ billing.",
+        "target": {
+          "kind": "module",
+          "symbol": "internal/billing",
+          "file": "internal/billing/doc.go",
+          "line": 3
+        },
+        "source": "inline",
+        "form": "canonical"
+      },
+      {
+        "key": "adr",
+        "value": "ADR-0007",
+        "target": {
+          "kind": "module",
+          "symbol": "internal/billing",
+          "file": "internal/billing/doc.go",
+          "line": 4
+        },
+        "source": "inline",
+        "form": "canonical"
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hih.heptams.org/spec/0.7/schema/annotation.schema.json",
+  "title": "Annotations-Datensatz",
+  "description": "One record per `@hih` annotation in the code (`docs/annotations.md`, section 2). The parser produces the same records for every language.",
+  "type": "object",
+  "required": ["key", "value", "target", "source"],
+  "properties": {
+    "key": {
+      "description": "Key according to `docs/annotations.md`, section 2. `x-<name>` is local to the project: indexed but not checked.",
+      "type": "string",
+      "anyOf": [
+        { "enum": ["intent", "domain", "adr", "hih", "invariant", "boundary"] },
+        { "pattern": "^x-[a-z][a-z0-9-]*$" }
+      ]
+    },
+    "value": {
+      "description": "For `adr` and `hih` only the ID (up to the first space), otherwise the complete text including continuation lines, whitespace collapsed to one space.",
+      "$ref": "common.schema.json#/$defs/nonEmptyText"
+    },
+    "note": {
+      "description": "For `adr` and `hih`: the rest of the line after the ID (short title). Otherwise not set.",
+      "type": "string"
+    },
+    "target": {
+      "type": "object",
+      "required": ["kind", "file", "line"],
+      "properties": {
+        "kind": { "enum": ["file", "module", "class", "interface", "function", "method", "property", "constant", "resource"] },
+        "symbol": {
+          "description": "Fully qualified name in the notation of the language (PHP `Billing\\DiscountService::calculateDiscount`, Python `billing.discount.calculate_discount`). Not set for `kind: file`, the module name for `kind: module`.",
+          "type": "string",
+          "minLength": 1
+        },
+        "file": {
+          "description": "Path relative to the repository root directory, separated by `/`.",
+          "type": "string",
+          "pattern": "^[^/].*"
+        },
+        "line": {
+          "description": "Line of the annotation (1-based), not of the declaration; for `source: sidecar` the line in the sidecar file.",
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "description": "`inline`: from the code. `sidecar`: from the sidecar file `<file>.hih.md` (since v0.5). `external`: from a RAG adapter (Confluence, network drive, ticket system).",
+      "enum": ["inline", "sidecar", "external"]
+    },
+    "sidecar": {
+      "description": "Path of the sidecar file relative to the repository root directory (since v0.5). Required for `source: sidecar`, otherwise not set.",
+      "type": "string",
+      "pattern": "^[^/].*\\.hih\\.md$"
+    },
+    "form": {
+      "description": "Notation in the source text: canonical line, Python docstring section, C# XML element or native annotation (Java annotation, C# attribute).",
+      "enum": ["canonical", "python_section", "csharp_xml", "native"]
+    },
+    "commit": {
+      "description": "Commit the record comes from (short or full hash).",
+      "$ref": "common.schema.json#/$defs/commitHash"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": { "properties": { "key": { "const": "adr" } } },
+      "then": { "properties": { "value": { "$ref": "common.schema.json#/$defs/adrId" } } }
+    },
+    {
+      "if": { "properties": { "key": { "const": "hih" } } },
+      "then": { "properties": { "value": { "$ref": "common.schema.json#/$defs/hihId" } } }
+    },
+    {
+      "if": { "properties": { "target": { "properties": { "kind": { "const": "file" } } } } },
+      "else": { "properties": { "target": { "required": ["symbol"] } } }
+    },
+    {
+      "if": { "properties": { "source": { "const": "sidecar" } } },
+      "then": { "required": ["sidecar"] },
+      "else": { "not": { "required": ["sidecar"] } }
+    }
+  ]
+}

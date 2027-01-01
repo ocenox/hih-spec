@@ -1,0 +1,21 @@
+{
+  "kind": "schema",
+  "description": "Unknown key without the x prefix.",
+  "schema": "annotation",
+  "document": {
+    "key": "owner",
+    "value": "team-billing",
+    "target": {
+      "kind": "method",
+      "symbol": "Billing\\DiscountService::calculateDiscount",
+      "file": "src/Billing/DiscountService.php",
+      "line": 14
+    },
+    "source": "inline",
+    "form": "canonical",
+    "commit": "3f2a9c1"
+  },
+  "expected": {
+    "valid": false
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "schema",
+  "description": "Server mode with URL and a different server project.",
+  "schema": "project-config",
+  "document": {
+    "spec": "0.3",
+    "project": "todo",
+    "store": "server",
+    "server": {
+      "url": "https://hih.example.com",
+      "project": "greenfield-todo"
+    },
+    "active_hih": "HIH-7k3f2q"
+  },
+  "expected": {
+    "valid": true
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hih.heptams.org/spec/0.7/schema/ticket-message.schema.json",
+  "title": "Ticket-Nachricht",
+  "description": "Typed message in the HIH ticket, the channel between the requirements side and the coding side. In server mode entries on the ticket, in local mode entries of the list in `hih/<ID>/thread.yaml`. Who may send which type and what effect it has is defined in `rules/messages.yaml`.",
+  "type": "object",
+  "required": [
+    "id",
+    "hih",
+    "hih_version",
+    "type",
+    "author",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "description": "Unique within the ticket, e.g. `M-12`.",
+      "type": "string",
+      "pattern": "^M-[0-9]+$"
+    },
+    "hih": {
+      "$ref": "common.schema.json#/$defs/hihId"
+    },
+    "hih_version": {
+      "description": "Version of the HIH to which the message refers.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "type": {
+      "enum": [
+        "question",
+        "answer",
+        "deviation",
+        "hih_revision",
+        "implementation_report",
+        "verification_result",
+        "comment"
+      ]
+    },
+    "author": {
+      "$ref": "common.schema.json#/$defs/actor"
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "body": {
+      "description": "Free text (Markdown).",
+      "type": "string"
+    },
+    "sections": {
+      "description": "HIH sections to which the message refers.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/section"
+      }
+    },
+    "in_reply_to": {
+      "description": "Referenced message. Required for `answer`.",
+      "type": "string",
+      "pattern": "^M-[0-9]+$"
+    },
+    "proposal": {
+      "description": "Counterproposal for `deviation`.",
+      "type": "string"
+    },
+    "revision": {
+      "$ref": "#/$defs/revision"
+    },
+    "report": {
+      "$ref": "#/$defs/implementationReport"
+    },
+    "verification": {
+      "$ref": "#/$defs/verification"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "enum": [
+              "question",
+              "comment"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "body"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "answer"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "body",
+          "in_reply_to"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "deviation"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "body",
+          "proposal"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "hih_revision"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "revision"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "implementation_report"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "report"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "verification_result"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "verification"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "section": {
+      "description": "Sections of the HIH, names as the fields in `hih.schema.json`.",
+      "enum": [
+        "title",
+        "work_item",
+        "covered_items",
+        "base_commit",
+        "participants",
+        "requirement",
+        "acceptance_criteria",
+        "applied_decisions",
+        "knowledge_context",
+        "implementation",
+        "assumptions",
+        "open_questions",
+        "falsification_criteria",
+        "expected_annotations"
+      ]
+    },
+    "revision": {
+      "type": "object",
+      "required": [
+        "from_version",
+        "to_version",
+        "changed_sections",
+        "change_kind"
+      ],
+      "properties": {
+        "from_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "to_version": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "changed_sections": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/section"
+          }
+        },
+        "change_kind": {
+          "description": "`content`: content change, requires a new verification (phase 2). `editorial`: editorial change, without a new approval. The classification must match `rules/revisions.yaml`.",
+          "enum": [
+            "content",
+            "editorial"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "content": {
+          "description": "New content of the changed sections, keys = section names from `changed_sections`, values as in `hih.schema.json`; `null` removes a section. If `content` is set, the receiver applies content and version in one step (`rules/messages.yaml`, check `revision_content_matches_sections`).",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/section"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "implementationReport": {
+      "type": "object",
+      "required": [
+        "commits",
+        "lint"
+      ],
+      "properties": {
+        "adl_digest": {
+          "description": "v0.6 to v0.7.10: digest of the ADL in the working state of the implementation. Optional and no longer evaluated since v0.7.11.",
+          "$ref": "common.schema.json#/$defs/adlDigest"
+        },
+        "commits": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{7,40}$"
+          }
+        },
+        "merge_request": {
+          "type": "string"
+        },
+        "lint": {
+          "type": "object",
+          "required": [
+            "errors",
+            "warnings"
+          ],
+          "properties": {
+            "errors": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "warnings": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "expected_annotations_done": {
+          "description": "Targets from `expected_annotations` that are implemented.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "open_points": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "phase",
+        "outcome"
+      ],
+      "properties": {
+        "phase": {
+          "description": "2: verification of the HIH. 4: verification of the implementation.",
+          "enum": [
+            2,
+            4
+          ]
+        },
+        "outcome": {
+          "description": "Phase 2: `approved` or `rejected`. Phase 4: `confirmed`, `falsified` or `rework`.",
+          "enum": [
+            "approved",
+            "rejected",
+            "confirmed",
+            "falsified",
+            "rework"
+          ]
+        },
+        "reason": {
+          "$ref": "common.schema.json#/$defs/nonEmptyText",
+          "description": "Optional for `approved` and `confirmed`, required for `rejected`, `falsified` and `rework`."
+        },
+        "criteria": {
+          "description": "Result per acceptance or falsification criterion.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "result"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^(AC|F)-[0-9]+$"
+              },
+              "result": {
+                "enum": [
+                  "met",
+                  "not_met",
+                  "not_applicable"
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "outcome"
+            ],
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "rejected",
+                  "falsified",
+                  "rework"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "phase": {
+                "const": 2
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "approved",
+                  "rejected"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "phase": {
+                "const": 4
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "confirmed",
+                  "falsified",
+                  "rework"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

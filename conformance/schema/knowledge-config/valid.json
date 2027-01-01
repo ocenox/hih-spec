@@ -1,0 +1,31 @@
+{
+  "kind": "schema",
+  "description": "Configuration from docs/annotations.md, section 6.",
+  "schema": "knowledge-config",
+  "document": {
+    "spec": "0.2",
+    "languages": [
+      "php",
+      "typescript",
+      "python"
+    ],
+    "paths": {
+      "include": [
+        "src/**"
+      ],
+      "exclude": [
+        "vendor/**"
+      ]
+    },
+    "level": 2,
+    "required": {
+      "intent": "public",
+      "module_intent": true
+    },
+    "hih_tag_policy": "contract",
+    "external_sources": []
+  },
+  "expected": {
+    "valid": true
+  }
+}

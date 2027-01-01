@@ -1,0 +1,62 @@
+{
+  "kind": "annotation",
+  "description": "Sidecar file for a language without a binding: lines before the first symbol heading apply to the file, `## function: discount/3` opens a symbol section, free text headings and code blocks do not count, continuation line indented.",
+  "language": "prolog",
+  "file": "rules/class23.prolog",
+  "sidecar": "rules/class23.prolog.hih.md",
+  "expected": {
+    "records": [
+      {
+        "key": "intent",
+        "value": "The tariff classification’s rule set.",
+        "target": {
+          "kind": "file",
+          "file": "rules/class23.prolog",
+          "line": 5
+        },
+        "source": "sidecar",
+        "sidecar": "rules/class23.prolog.hih.md",
+        "form": "canonical"
+      },
+      {
+        "key": "adr",
+        "value": "ADR-0012",
+        "note": "Declarative tariff rules",
+        "target": {
+          "kind": "file",
+          "file": "rules/class23.prolog",
+          "line": 6
+        },
+        "source": "sidecar",
+        "sidecar": "rules/class23.prolog.hih.md",
+        "form": "canonical"
+      },
+      {
+        "key": "intent",
+        "value": "Discount per customer group, tiered by revenue.",
+        "target": {
+          "kind": "function",
+          "symbol": "discount/3",
+          "file": "rules/class23.prolog",
+          "line": 18
+        },
+        "source": "sidecar",
+        "sidecar": "rules/class23.prolog.hih.md",
+        "form": "canonical"
+      },
+      {
+        "key": "invariant",
+        "value": "Discount never > 30 %",
+        "target": {
+          "kind": "function",
+          "symbol": "discount/3",
+          "file": "rules/class23.prolog",
+          "line": 20
+        },
+        "source": "sidecar",
+        "sidecar": "rules/class23.prolog.hih.md",
+        "form": "canonical"
+      }
+    ]
+  }
+}
