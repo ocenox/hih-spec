@@ -10,7 +10,7 @@
 #   2. work item is open                              -> work_item_closed
 #   3. no overlap with an active HIH                  -> overlap (+ ID of the other HIH)
 
-spec_version: 0.7.11
+spec_version: 0.7.12
 
 hierarchy:
   owner: ticket_system            # hih-server or an external system, not the spec

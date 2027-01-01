@@ -1,0 +1,39 @@
+{
+  "kind": "schema",
+  "description": "Since v0.7.12: the export carries the revision of an accepted ADR next to the accepted version.",
+  "schema": "annotation-export",
+  "document": {
+    "spec_version": "0.7.12",
+    "repository": "hih/greenfield-todo",
+    "commit": "3f2a9c1",
+    "generated_at": "2026-10-20T10:00:00Z",
+    "records": [],
+    "adl": [
+      {
+        "path": ".hih/adl/ADR-0002-utc.md",
+        "frontmatter": {
+          "id": "ADR-0002",
+          "title": "Internal times always in UTC",
+          "status": "accepted",
+          "date": "2026-09-01"
+        },
+        "body": "## Decision\nAll times are stored in UTC."
+      }
+    ],
+    "adr_revisions": [
+      {
+        "path": ".hih/adr-revisions/ADR-0002-utc.md",
+        "frontmatter": {
+          "id": "ADR-0002",
+          "title": "Internal times always in UTC, with milliseconds",
+          "status": "proposed",
+          "date": "2026-09-01"
+        },
+        "body": "## Decision\nAll times are stored in UTC with milliseconds."
+      }
+    ]
+  },
+  "expected": {
+    "valid": true
+  }
+}

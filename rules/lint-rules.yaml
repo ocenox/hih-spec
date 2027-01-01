@@ -5,7 +5,7 @@
 # `needs`: which inputs the rule needs. If an input is missing (e.g. no ADL), the rule is skipped,
 # not reported as passed; the output names skipped rules.
 
-spec_version: 0.7.11
+spec_version: 0.7.12
 
 rules:
   HIH001:

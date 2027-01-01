@@ -147,6 +147,7 @@ Eine HIH darf auf Dokumente außerhalb ihrer selbst verweisen, etwa auf Konzepte
 - Die angenommene Fassung bleibt unverändert in `.hih/adl/`. Die Überarbeitung ist eine Kopie mit demselben Dateinamen in `.hih/adr-revisions/`. Was dort liegt, gilt nie, unabhängig vom eingetragenen Status.
 - Menschen und jeder Agent, auch der Coding Agent, dürfen jederzeit eine Überarbeitung vorschlagen. Die Umsetzung richtet sich immer nach der angenommenen Fassung.
 - Nur ein Mensch nimmt sie an oder lehnt sie ab. Bei der Annahme ersetzt die Überarbeitung die Datei in `.hih/adl/`, und die Prüfung des bestehenden Codes und der HIHs folgt. Bei der Ablehnung wird sie gelöscht.
+- Der Annotationsexport enthält offene Überarbeitungen in `adr_revisions` (seit v0.7.12), damit ein Server beide Fassungen zeigen kann. Eine Entscheidung auf dem Server kommt als Merge Request in das Repository; bis er gemergt ist, gilt die angenommene Fassung weiter.
 
 ### Schutz des ADL
 

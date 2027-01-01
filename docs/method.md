@@ -145,6 +145,7 @@ An HIH may refer to documents outside itself, such as concepts or API drafts (`k
 - The accepted version stays unchanged in `.hih/adl/`. The revision is a copy with the same file name in `.hih/adr-revisions/`. What is there is never in force, whatever its status says.
 - Humans and every agent, including the Coding Agent, may propose a revision at any time. The implementation always follows the accepted version.
 - Only a human accepts or rejects it. On acceptance the revision replaces the file in `.hih/adl/`, and the check of the existing code and HIHs follows. On rejection it is deleted.
+- The annotation export carries open revisions in `adr_revisions` (since v0.7.12), so that a server can show both versions. A decision made on the server reaches the repository as a merge request; until it is merged, the accepted version stays in force.
 
 ### Protection of the ADL
 

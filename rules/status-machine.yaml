@@ -12,7 +12,7 @@
 #   5. all guards in list order        -> guard_failed (+ name of the guard)
 #
 
-spec_version: 0.7.11
+spec_version: 0.7.12
 
 states:
   draft:

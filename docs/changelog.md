@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.12 (2027-01-02)
+
+Additive: all documents stay valid.
+
+- **`adr_revisions` in the annotation export** (`schema/annotation-export.schema.json`): open revisions of accepted ADRs, so that a server can show them for decision. They are never in force.
+- **Conformance cases:** `schema/annotation-export/valid-with-revision`, `invalid-revision-frontmatter`.
+
 ## 0.7.11 (2027-01-01)
 
 HIHs and ADRs no longer block each other, so that a team can work in parallel. All documents stay valid. Kit and server must remove three guards; a server that still has them rejects more than the spec requires.

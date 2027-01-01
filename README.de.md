@@ -14,7 +14,7 @@ Dieses Repository ist der gemeinsame Vertrag für alle Werkzeuge: Methode, Daten
 
 ## Inhalt
 
-Aktuelle Version: **0.7.11** (Tag `v0.7.11`, Änderungen in `docs/changelog.md`).
+Aktuelle Version: **0.7.12** (Tag `v0.7.12`, Änderungen in `docs/changelog.md`).
 
 | Pfad | Inhalt |
 |---|---|

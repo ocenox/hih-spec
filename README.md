@@ -14,7 +14,7 @@ This repository is the shared contract for all tools: method, data formats, chec
 
 ## Contents
 
-Current version: **0.7.11** (tag `v0.7.11`, changes in `docs/changelog.md`).
+Current version: **0.7.12** (tag `v0.7.12`, changes in `docs/changelog.md`).
 
 | Path | Contents |
 |---|---|

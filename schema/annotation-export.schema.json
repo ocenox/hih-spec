@@ -52,26 +52,14 @@
       "description": "Optional: the ADL of the repository at the commit, so that the server mirrors it (read-only). One entry per ADR file under `.hih/adl/`.",
       "type": "array",
       "items": {
-        "type": "object",
-        "required": [
-          "path",
-          "frontmatter"
-        ],
-        "properties": {
-          "path": {
-            "description": "Path relative to the repository.",
-            "type": "string",
-            "minLength": 1
-          },
-          "frontmatter": {
-            "$ref": "adr.schema.json"
-          },
-          "body": {
-            "description": "Markdown text below the frontmatter.",
-            "type": "string"
-          }
-        },
-        "additionalProperties": false
+        "$ref": "#/$defs/adrFile"
+      }
+    },
+    "adr_revisions": {
+      "description": "Since v0.7.12, optional: revisions of accepted ADRs that wait for a decision, one entry per file under `.hih/adr-revisions/`. They are never in force; the receiver shows them next to the accepted version. An ADR without an entry has no open revision.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/adrFile"
       }
     }
   },
@@ -89,5 +77,29 @@
         ]
       }
     }
-  ]
+  ],
+  "$defs": {
+    "adrFile": {
+      "type": "object",
+      "required": [
+        "path",
+        "frontmatter"
+      ],
+      "properties": {
+        "path": {
+          "description": "Path relative to the repository.",
+          "type": "string",
+          "minLength": 1
+        },
+        "frontmatter": {
+          "$ref": "adr.schema.json"
+        },
+        "body": {
+          "description": "Markdown text below the frontmatter.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
 }
