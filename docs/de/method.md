@@ -2,7 +2,7 @@
 
 > Übersetzung von [method.md](../method.md). Maßgeblich ist der englische Text.
 
-> Maßgebliche Quelle ist das Buch: *Hepta Management System*, Kapitel 3.23 „Die Hybride Implementierungshypothese: Spezifikation im KI-Zeitalter“ (auf Deutsch). Dieses Dokument fasst die Methode so zusammen, wie `hih-spec`, `hih-kit` und `hih-server` sie umsetzen. Bei Widersprüchen gilt das Kapitel, außer beim Verhältnis zu Spec-Driven Development (siehe unten).
+> Maßgebliche Quelle ist das Buch: *Hepta Management System*, Kapitel 3.23 „Die Hybride Implementierungshypothese: Spezifikation im KI-Zeitalter“ (auf Deutsch; die [englische Ausgabe](../source/3.23-the-hybrid-implementation-hypothesis.md) liegt ebenfalls im Repository). Dieses Dokument fasst die Methode so zusammen, wie `hih-spec`, `hih-kit` und `hih-server` sie umsetzen. Bei Widersprüchen gilt das Kapitel, außer beim Verhältnis zu Spec-Driven Development (siehe unten).
 > Verwandte Kapitel: 2.9 VFA-Triade, 3.24 Spec-Driven Development, 5.34 KI in der Verbesserungsschleife, 7.43 KI-verursachte Incidents.
 
 ## Problem
@@ -69,7 +69,7 @@ Die HIH ist eine Alternative zu Spec-Driven Development (SDD): eine andere Lösu
 | Lernschleife | optional | fester Bestandteil |
 | Spezifikation | wird als Ganzes überarbeitet und neu mit dem Code abgeglichen | größtenteils im Code mit seinen Annotationen, Entscheidungen im ADL; die HIH nennt nur die Änderung, pro Work Item, nach Abschluss Historie |
 
-Das Kapitel des Buchs beschreibt die HIH noch als Ergänzung zu SDD. In diesem Punkt gilt dieses Dokument.
+Das gedruckte Buch (v2.5.13) beschreibt die HIH noch als Ergänzung zu SDD. Die Kopie des Kapitels in `docs/source/` enthält die überarbeitete Stelle.
 
 ## Statusmaschine (normativ für Kit und Server)
 

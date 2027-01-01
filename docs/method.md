@@ -1,6 +1,6 @@
 # The Hybrid Implementation Hypothesis (HIH): method
 
-> The source of truth is the book: *Hepta Management System*, chapter 3.23 "Die Hybride Implementierungshypothese: Spezifikation im KI-Zeitalter" (in German). This document summarizes the method the way `hih-spec`, `hih-kit` and `hih-server` implement it. If they contradict each other, the chapter applies, except for the relation to Spec-Driven Development (see below).
+> The source of truth is the book: *Hepta Management System*, chapter 3.23 "Die Hybride Implementierungshypothese: Spezifikation im KI-Zeitalter" (in German; the [English edition](source/3.23-the-hybrid-implementation-hypothesis.md) is in the repository too). This document summarizes the method the way `hih-spec`, `hih-kit` and `hih-server` implement it. If they contradict each other, the chapter applies, except for the relation to Spec-Driven Development (see below).
 > Related chapters: 2.9 VFA triad, 3.24 Spec-Driven Development, 5.34 AI in the improvement loop, 7.43 AI-induced incidents.
 
 ## Problem
@@ -67,7 +67,7 @@ The HIH is an alternative to Spec-Driven Development (SDD): a different solution
 | Learning loop | optional | essential part |
 | Specification | revised as a whole and matched with the code again | mostly in the code with its annotations, decisions in the ADL; the HIH names only the change, per work item, history after completion |
 
-The chapter in the book still describes the HIH as a complement to SDD. On this point this document applies.
+The printed book (v2.5.13) still describes the HIH as a complement to SDD. The copy of the chapter in `docs/source/` has the revised passage.
 
 ## Status machine (normative for kit and server)
 

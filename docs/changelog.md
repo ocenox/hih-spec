@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.15 (2027-01-02)
+
+No change to rules, schemas or conformance cases.
+
+- **Book chapter in English** (`docs/source/`): the chapter from the English edition of the book, with its figure, next to the German one.
+- **Spec-Driven Development:** the author has revised the passage in both copies of the chapter. The HIH is an alternative, as in `docs/method.md`.
+
 ## 0.7.14 (2027-01-02)
 
 No change to rules, schemas or conformance cases.

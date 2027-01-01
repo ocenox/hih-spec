@@ -14,13 +14,13 @@ This repository is the shared contract for all tools: method, data formats, chec
 
 ## Contents
 
-Current version: **0.7.14** (tag `v0.7.14`, changes in `docs/changelog.md`).
+Current version: **0.7.15** (tag `v0.7.15`, changes in `docs/changelog.md`).
 
 | Path | Contents |
 |---|---|
 | `docs/method.md` | Method: two agents, four phases, two verification steps, ADL, learning loop; HIH as a change to the code per work item; status machine; one place per kind of data; local store |
 | `docs/annotations.md` | Project knowledge inline in the code (`@hih <key>: <value>`): data model, syntax, bindings and symbol names per language, lint, enforcement for the Coding Agent |
-| `docs/source/` | Book chapter 3.23 and figure 23.1 (authoritative source, in German, with its own license) |
+| `docs/source/` | Book chapter 3.23 and figure 23.1 (authoritative source, in [English](docs/source/3.23-the-hybrid-implementation-hypothesis.md) and [German](docs/source/3.23-die-hybride-implementierungshypothese.md), with its own license) |
 | `docs/de/` | German translation of the method and the annotation format; the English text is authoritative |
 | `schema/` | JSON schemas: HIH, ADR, lesson, ticket message, annotation record and export, project and knowledge configuration, lint report |
 | `rules/` | Status machine, messages, work items, revisions, lint rules (YAML) |
@@ -33,7 +33,7 @@ Semantic versioning. Kit and server include the spec as the Git submodule `spec/
 
 ## Source
 
-The method comes from the book *Hepta Management System*, chapter 3.23 (copy: `docs/source/`). If they contradict each other, the chapter applies, except for the relation to Spec-Driven Development (`docs/method.md`).
+The method comes from the book *Hepta Management System*, chapter 3.23 (copy: `docs/source/`). If they contradict each other, the chapter applies.
 
 How to use it in a project: the [guide in hih-kit](https://github.com/ocenox/hih-kit/blob/main/docs/guide.md), or `hih guide`.
 

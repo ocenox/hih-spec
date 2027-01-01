@@ -14,13 +14,13 @@ Dieses Repository ist der gemeinsame Vertrag für alle Werkzeuge: Methode, Daten
 
 ## Inhalt
 
-Aktuelle Version: **0.7.14** (Tag `v0.7.14`, Änderungen in `docs/changelog.md`).
+Aktuelle Version: **0.7.15** (Tag `v0.7.15`, Änderungen in `docs/changelog.md`).
 
 | Pfad | Inhalt |
 |---|---|
 | [`docs/de/method.md`](docs/de/method.md) | Methode: zwei Agenten, vier Phasen, zwei Verifikationsschritte, ADL, Lernschleife; HIH als Änderung am Code pro Work Item; Statusmaschine; ein Ort pro Datenart; lokale Ablage |
 | [`docs/de/annotations.md`](docs/de/annotations.md) | Projektwissen inline im Code (`@hih <key>: <value>`): Datenmodell, Syntax, Bindungen und Symbolnamen pro Sprache, Lint, Durchsetzung beim Coding Agent |
-| `docs/source/` | Buchkapitel 3.23 und Abbildung 23.1 (maßgebliche Quelle, auf Deutsch, mit eigener Lizenz) |
+| `docs/source/` | Buchkapitel 3.23 und Abbildung 23.1 (maßgebliche Quelle, auf [Deutsch](docs/source/3.23-die-hybride-implementierungshypothese.md) und [Englisch](docs/source/3.23-the-hybrid-implementation-hypothesis.md), mit eigener Lizenz) |
 | `docs/de/` | Deutsche Übersetzung der Methode und des Annotationsformats; maßgeblich ist der englische Text |
 | `schema/` | JSON-Schemas: HIH, ADR, Lesson, Ticket-Nachricht, Annotationsdatensatz und Export, Projekt- und Wissenskonfiguration, Lint-Report |
 | `rules/` | Statusmaschine, Nachrichten, Work Items, Revisionen, Lint-Regeln (YAML) |
@@ -33,7 +33,7 @@ Semantische Versionierung. Kit und Server binden die Spec als Git-Submodul `spec
 
 ## Quelle
 
-Die Methode stammt aus dem Buch *Hepta Management System*, Kapitel 3.23 (Kopie: `docs/source/`). Bei Widersprüchen gilt das Kapitel, außer beim Verhältnis zu Spec-Driven Development (`docs/de/method.md`).
+Die Methode stammt aus dem Buch *Hepta Management System*, Kapitel 3.23 (Kopie: `docs/source/`). Bei Widersprüchen gilt das Kapitel.
 
 Anwendung in einem Projekt: der [Leitfaden in hih-kit](https://github.com/ocenox/hih-kit/blob/main/docs/de/guide.md) oder `hih guide`.
 
