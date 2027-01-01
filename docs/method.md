@@ -52,9 +52,12 @@ The **first verification step** is the economic lever: a wrong assumption that i
 
 What works or does not work in the implementation returns to the ADL as a new or revised ADR, accepted by a human. Lessons Learned come from the retrospective and from AI error tickets (chapter 5.34). With every iteration, the Coding Agent is thus steered more by decisions, without any change to its model.
 
-## HIH instead of Spec-Driven Development
+## HIH and Spec-Driven Development
 
-The HIH takes the place of Spec-Driven Development (SDD). It keeps the principle "first the specification, then the code", and nobody needs an SDD process beside it:
+The HIH is an alternative to Spec-Driven Development (SDD): a different solution to the same problem. Both put the specification before the code. The core difference is how a change is specified:
+
+- **SDD** revises the specification as a whole. Afterwards it has to be checked again how it relates to the implementation. Old parts of the specification are reinterpreted each time, which can cause unintended changes and uses a very large number of tokens.
+- **The HIH** specifies directly what has to change. Most of the overall specification is inline in the code, as annotations. It therefore stays in sync and does not have to be matched with the code again.
 
 | Aspect | Spec-Driven Development | HIH |
 |---|---|---|
@@ -62,11 +65,9 @@ The HIH takes the place of Spec-Driven Development (SDD). It keeps the principle
 | Agents | usually one agent following the spec | two separate agents |
 | Verification | optional | two verification steps as hard gates |
 | Learning loop | optional | essential part |
-| Living specification | spec document per feature, continuously maintained | the code with annotations and the ADL; the HIH is the change to it, per work item, history after completion |
+| Specification | revised as a whole and matched with the code again | mostly in the code with its annotations, decisions in the ADL; the HIH names only the change, per work item, history after completion |
 
-In SDD terms, the HIH does the job of both constitution and spec, enriched from the ADL.
-
-The chapter in the book still says that the HIH complements SDD. The author has since decided that it replaces it; on this point this document applies.
+The chapter in the book still describes the HIH as a complement to SDD. On this point this document applies.
 
 ## Status machine (normative for kit and server)
 

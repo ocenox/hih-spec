@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.7.14 (2027-01-02)
+
+No change to rules, schemas or conformance cases.
+
+- The READMEs name the current version again (in 0.7.13 they still said 0.7.12); `tools/check.py` now checks this.
+
+## 0.7.13 (2027-01-02)
+
+No change to rules, schemas or conformance cases.
+
+- **Spec-Driven Development** (`docs/method.md`): the HIH is an alternative, a different solution to the same problem. Until now the text said that it takes the place of SDD. The core difference is described: SDD revises the whole specification, the HIH specifies the change.
+
 ## 0.7.12 (2027-01-02)
 
 Additive: all documents stay valid.

@@ -5,7 +5,7 @@
 # Otherwise it is `editorial` by default; the requirements role may raise it to `content`,
 # never the other way round.
 
-spec_version: 0.7.12
+spec_version: 0.7.14
 
 content_sections:
   - work_item

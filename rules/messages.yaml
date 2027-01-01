@@ -12,7 +12,7 @@
 #   5. type-specific checks (`checks`)             -> code of the check
 #   6. triggered transition is allowed             -> error code from rules/status-machine.yaml
 
-spec_version: 0.7.12
+spec_version: 0.7.14
 
 types:
   question:

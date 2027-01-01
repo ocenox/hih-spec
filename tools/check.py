@@ -66,12 +66,15 @@ def load_rules() -> dict[str, dict]:
 
 
 def check_versions() -> None:
-    """All rule files carry the version of the topmost changelog entry."""
+    """Rule files and READMEs carry the version of the topmost changelog entry."""
     changelog = (ROOT / "docs" / "changelog.md").read_text(encoding="utf-8")
     current = next(line.split()[1] for line in changelog.splitlines() if line.startswith("## "))
     for name, rules in RULES.items():
         if str(rules.get("spec_version")) != current:
             fail(f"rules/{name}.yaml", f"spec_version {rules.get('spec_version')} != changelog {current}")
+    for name in ("README.md", "README.de.md"):
+        if f"**{current}** (" not in (ROOT / name).read_text(encoding="utf-8"):
+            fail(name, f"current version is not {current}")
 
 
 def check_rules() -> None:

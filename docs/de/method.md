@@ -54,9 +54,12 @@ Der **erste Verifikationsschritt** ist der ökonomische Hebel: Eine Fehlannahme,
 
 Was sich in der Umsetzung bewährt oder nicht bewährt, fließt als neues oder revidiertes ADR, von einem Menschen angenommen, in das ADL zurück. Lessons Learned entstehen in der Retrospektive und aus KI-Fehler-Tickets (Kapitel 5.34). So wird der Coding Agent mit jeder Iteration entscheidungsgestützter gesteuert, ohne dass sein Modell verändert wird.
 
-## HIH statt Spec-Driven Development
+## HIH und Spec-Driven Development
 
-Die HIH tritt an die Stelle von Spec-Driven Development (SDD). Sie behält das Prinzip „erst die Spezifikation, dann der Code“ bei, und niemand braucht daneben einen SDD-Prozess:
+Die HIH ist eine Alternative zu Spec-Driven Development (SDD): eine andere Lösung für dasselbe Problem. Beide stellen die Spezifikation vor den Code. Der Kernunterschied liegt darin, wie eine Änderung spezifiziert wird:
+
+- **SDD** überarbeitet die Spezifikation als Ganzes. Danach muss neu geprüft werden, wie sie sich zur Implementierung verhält. Dabei werden auch alte Teile der Spezifikation jedes Mal neu interpretiert. Das kann unbeabsichtigte Änderungen verursachen und verbraucht sehr viele Token.
+- **Die HIH** spezifiziert direkt, was sich ändern muss. Die Gesamtspezifikation steht größtenteils inline im Code, als Annotationen. Sie bleibt dadurch synchron und muss dem Code nicht erst wieder zugeordnet werden.
 
 | Aspekt | Spec-Driven Development | HIH |
 |---|---|---|
@@ -64,11 +67,9 @@ Die HIH tritt an die Stelle von Spec-Driven Development (SDD). Sie behält das P
 | Agenten | meist ein Agent, der der Spec folgt | zwei getrennte Agenten |
 | Verifikation | optional | zwei Verifikationsschritte als harte Gates |
 | Lernschleife | optional | fester Bestandteil |
-| Lebende Spezifikation | Spec-Dokument pro Feature, laufend gepflegt | der Code mit Annotationen und das ADL; die HIH ist die Änderung daran, pro Work Item, nach Abschluss Historie |
+| Spezifikation | wird als Ganzes überarbeitet und neu mit dem Code abgeglichen | größtenteils im Code mit seinen Annotationen, Entscheidungen im ADL; die HIH nennt nur die Änderung, pro Work Item, nach Abschluss Historie |
 
-In den Begriffen von SDD übernimmt die HIH die Aufgabe von Constitution und Spec zugleich, angereichert aus dem ADL.
-
-Im Kapitel des Buchs steht noch, dass die HIH SDD ergänzt. Der Autor hat inzwischen entschieden, dass sie es ersetzt; in diesem Punkt gilt dieses Dokument.
+Das Kapitel des Buchs beschreibt die HIH noch als Ergänzung zu SDD. In diesem Punkt gilt dieses Dokument.
 
 ## Statusmaschine (normativ für Kit und Server)
 
